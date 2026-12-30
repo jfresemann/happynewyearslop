@@ -90,7 +90,7 @@ footer{text-align:center;font-size:14px;padding:12px;background:#0ff;border-top:
 <g id="fin" fill="none" stroke-linecap="round"></g>
 <g id="six" role="button" tabindex="0" aria-label="Verdächtiger Finger"><path d="M462 400Q430 372 418 340" stroke="#c9683f" stroke-width="25" stroke-linecap="round" fill="none"/><path d="M461 398Q430 371 418 341" stroke="#f9bd93" stroke-width="19" stroke-linecap="round" fill="none"/><ellipse cx="418" cy="336" rx="6" ry="8" fill="#ffdfe0"/><path d="M400 300h60v110h-60z" fill="#fff" opacity="0"/></g>
 </svg>Das bin ich (selbst gemalt in Paint)</figure>
-<p>Hallo und <b>HerzLich WiLLkommen</b>!! Hier findet ihr alles über unsere Silvesterfeier. Bitte im <u>Querformat</u> ausdrucken und mitbringen.</p><p class="bl">NEU!!! Jetzt mit Musik!!!</p></section>
+<p>Hallo und <b>HerzLich WiLLkommen</b>!! Hier findet ihr alles über unsere Silvesterfeier. Bitte im <u>Querformat</u> ausdrucken und mitbringen.</p><p class="bl">NEU!!! Jetzt mit 6 (SECHS) Liedern!!!</p></section>
 <section id="plan"><h2>Programm (ohne Gewähr)</h2>
 <table><tr><th>Uhrzeit</th><th>Was</th></tr>
 <tr><td>ab 19:00</td><td><b>Ihr könnt vorbeikommen!!</b> Zur Begrüßung gibt es ein Bier. Oder einen Likör. Oder beides.</td></tr>
@@ -114,7 +114,7 @@ footer{text-align:center;font-size:14px;padding:12px;background:#0ff;border-top:
 </main></div>
 <footer>Optimiert für Internet Explorer 5.5 bei 800x600 | Letztes Update: 31.02.2004<br>Tipp: Auf dem Bild oben hat eine Hand zu viele Finger. Nicht auf den ganz links klicken!!!</footer></div>
 <div id="egg" role="dialog" aria-label="Neujahr"><canvas></canvas><div id="msg" aria-live="polite"></div></div>
-<audio id="a1" src="song.mp3" preload="auto"></audio><audio id="a2" src="song2.mp3" preload="auto"></audio><audio id="auld" src="auld.mp3" loop preload="auto"></audio>
+<audio id="a1" src="song.mp3" preload="auto"></audio><audio id="a2" src="song2.mp3" preload="metadata"></audio><audio id="a3" src="song3.mp3" preload="metadata"></audio><audio id="a4" src="song4.mp3" preload="metadata"></audio><audio id="a5" src="song5.mp3" preload="metadata"></audio><audio id="a6" src="song6.mp3" preload="metadata"></audio><audio id="auld" src="auld.mp3" loop preload="auto"></audio>
 <script>{
 const $=i=>document.getElementById(i),R=Math.random,calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 /* Eine Hand mit zu vielen Fingern */
@@ -132,7 +132,7 @@ $('legs').innerHTML=[130,156,186,212,240,274,304].map((x,i)=>`<path d="M${x} 280
 $('hands').innerHTML=paw(150,168,.8)+paw(262,160,.9);
 
 /* Musik: standardmäßig an. Blockt der Browser Autoplay, startet sie beim ersten Klick, Tipp oder Tastendruck */
-const songs=[[$('a1'),'01 - silvester_mix_FINAL.mid'],[$('a2'),'02 - bier_polka.mid']],auld=$('auld');let cur=0,want=true,party=false;
+const songs=[[$('a1'),'01 - silvester_mix_FINAL.mid'],[$('a2'),'02 - bier_polka.mid'],[$('a3'),'03 - herz_aus_likoer_SCHLAGER.mid'],[$('a4'),'04 - beethoven_im_keller.mid'],[$('a5'),'05 - jingle_bells_zu_spaet.mid'],[$('a6'),'06 - fahrstuhl_nach_oben.mid']],auld=$('auld');let cur=0,want=true,party=false;
 songs.forEach(([a])=>{a.volume=.6;a.onended=()=>step(1)});auld.volume=.8;
 const now=()=>party?auld:songs[cur][0];
 const label=()=>{const on=want&&!now().paused;$('np').textContent=(on?'♪ ':want?'(klick irgendwo) ':'(aus) ')+(party?'auld_lang_syne.mid':songs[cur][1]);$('mute').textContent=on?'❚❚':'▶';const b=$('snd');if(b)b.textContent=on?'Ton aus':'Ton an'};

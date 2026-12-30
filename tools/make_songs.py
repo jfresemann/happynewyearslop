@@ -189,8 +189,91 @@ def auld():
             mx.add(np.sin(2*np.pi*hz(r + 24 + (0,4,7,12)[k])*t) * np.exp(-t*5), at + k * spb, .16)
     write(mx, "auld.mp3")
 
+MAJ, MIN, MAJ7, MIN7, DOM = (0,4,7), (0,3,7), (0,4,7,11), (0,3,7,10), (0,4,7,10)
+
+def notes_len(*parts): return [sum(d for _, d in p) for p in parts]
+
+def tune(mix, bar0, parts, spb, tr=0, g=.4):
+    """parts: Notenlisten zu je 4 Takten (32 Achtel), hintereinander ab Takt bar0"""
+    assert set(notes_len(*parts)) == {32}, notes_len(*parts)
+    lead(mix, [((bar0 + 4 * i) * 8, [("x", p)]) for i, p in enumerate(parts)], spb, tr, g)
+
+def schlager():
+    spb = 60 / 130; mx = Mix(20 * 4 * spb); K, C, H = kick(), clap(), hat()
+    A = [(69,3),(71,1),(72,2),(76,2), (77,3),(76,1),(72,4), (76,3),(74,1),(72,2),(67,2), (74,6),(71,2)]
+    B = [(69,3),(71,1),(72,2),(76,2), (81,4),(77,4), (79,3),(77,1),(76,2),(72,2), (74,2),(71,2),(67,4)]
+    tune(mx, 2, [A, B], spb); tune(mx, 10, [A, B], spb, 2)
+    for b in range(20):
+        tr = 2 if b >= 10 else 0
+        r, q = [(45,MIN),(41,MAJ),(48,MAJ),(43,MAJ)][(b - 2) % 4]; r += tr
+        if b == 19: r, q = 47, MIN
+        for i in q: mx.add(lp(saw(r + 12 + i, 3.9 * spb, (-.12, .13)), 1500), b * 4 * spb, .13)
+        for k in range(4):
+            at = (b * 4 + k) * spb
+            mx.add(K, at, .75); mx.add(H, at + spb / 2, .5)
+            if k % 2: mx.add(C, at, .45)
+            for e in range(2): mx.add(lp(saw(r - 12 + 12 * e, spb * .4), 600), at + e * spb / 2, .45)
+            mx.add(lp(saw(r + 24 + (0, 7, 12, 7)[k], spb * .2), 5000), at + spb / 2, .13)
+    write(mx, "song3.mp3")
+
+def techno():
+    """Beethoven, Ode an die Freude (gemeinfrei), im Keller"""
+    spb = 60 / 150; mx = Mix(20 * 4 * spb); K, C, H = kick(), clap(), hat()
+    head = [(76,2),(76,2),(77,2),(79,2), (79,2),(77,2),(76,2),(74,2), (72,2),(72,2),(74,2),(76,2)]
+    A, A2 = head + [(76,3),(74,1),(74,4)], head + [(74,3),(72,1),(72,4)]
+    B = [(74,2),(74,2),(76,2),(72,2), (74,2),(76,1),(77,1),(76,2),(72,2), (74,2),(76,1),(77,1),(76,2),(74,2), (72,2),(74,2),(67,4)]
+    tune(mx, 4, [A, A2, B, A2], spb, 0, .45)
+    ch = [36]*4 + [36,43,36,43, 36,43,36,36, 43,43,43,43, 36,43,36,36]
+    for b, r in enumerate(ch):
+        for k in range(4):
+            at = (b * 4 + k) * spb
+            mx.add(np.tanh(kick() * 3), at, .75); mx.add(H, at + spb / 2, .7)
+            if k % 2 and b > 1: mx.add(C, at, .35)
+            for e in range(1, 4):
+                mx.add(np.tanh(2 * lp(saw(r + (12 if e == 2 else 0), spb * .22), 500 + 220 * (b % 8))), at + e * spb / 4, .28)
+        if b == 3:
+            for k in range(16): mx.add(C, (b * 4 + k / 4) * spb, .1 + k * .03)
+    for o in (0, .16, .32): mx.add(airhorn(.13 if o < .3 else .6), 16 * spb + o, .2)
+    write(mx, "song4.mp3")
+
+def jingle():
+    """Jingle Bells (Pierpont, 1857, gemeinfrei) als Reggae"""
+    spb = 60 / 118; mx = Mix(17 * 4 * spb); K, C, H = kick(), clap(), hat()
+    a = [(76,2),(76,2),(76,4), (76,2),(76,2),(76,4), (76,2),(79,2),(72,3),(74,1), (76,8)]
+    f = [(77,2),(77,2),(77,3),(77,1), (77,2),(76,2),(76,2),(76,1),(76,1)]
+    tune(mx, 0, [a, f + [(76,2),(74,2),(74,2),(76,2), (74,4),(79,4)], a, f + [(79,2),(79,2),(77,2),(74,2), (72,8)]], spb)
+    ch = [48,48,48,48,41,48,50,43, 48,48,48,48,41,48,43,48, 48]
+    for b, r in enumerate(ch):
+        for k in range(4):
+            at = (b * 4 + k) * spb
+            for i in MAJ: mx.add(lp(saw(r + 12 + i, spb * .22, (-.1, .1)), 2800), at + spb / 2, .22)
+            mx.add(lp(saw(r - 12 + (0, 7, 12, 7)[k], spb * .8), 380), at, .6)
+            if k == 2: mx.add(K, at, .8); mx.add(C, at, .35)
+            for e in range(2): mx.add(H, at + e * spb / 2, .7)
+            t = np.arange(int(.3 * SR)) / SR
+            mx.add(sum(np.sin(2 * np.pi * q * t) for q in (3100, 4270, 5330)) * np.exp(-t * 18), at, .05)
+    write(mx, "song5.mp3")
+
+def fahrstuhl():
+    spb = 60 / 112; mx = Mix(13 * 4 * spb); H = hat()
+    A = [(76,3),(74,1),(71,4), (72,3),(71,1),(67,4), (69,2),(72,1),(77,3),(76,2), (74,3),(71,5)]
+    B = [(79,3),(76,1),(71,4), (76,3),(72,1),(69,4), (77,1),(76,1),(74,1),(72,3),(69,2), (71,3),(74,5)]
+    tune(mx, 0, [A, B, A], spb, 0, .34)
+    for b in range(13):
+        r, q = [(48,MAJ7),(45,MIN7),(50,MIN7),(43,DOM)][b % 4]
+        t = np.arange(int(spb * 1.2 * SR)) / SR
+        ep = sum(np.sin(2*np.pi*hz(r+12+i)*t + .8*np.sin(4*np.pi*hz(r+12+i)*t)*np.exp(-t*6)) for i in q) * np.exp(-t * 3.5)
+        for e in (0, 3, 6): mx.add(ep, (b * 4 + e / 2) * spb, .1)
+        for k, i in ((0, 0), (1.5, 7), (2, 7), (3.5, 0)):
+            mx.add(np.sin(2*np.pi*hz(r-12+i)*t) * np.exp(-t * 4), (b * 4 + k) * spb, .5)
+        for e in range(8): mx.add(H, (b * 4 + e / 2) * spb, .3 if e % 2 else .5)
+        for k in (0, 1.5, 3): mx.add(clap()[:900], (b * 4 + k) * spb, .3)
+    write(mx, "song6.mp3")
+
 if __name__ == "__main__":
     from multiprocessing import Process
-    ps = [Process(target=f) for f in (slop, polka, auld)]
+    todo = [slop, polka, schlager, techno, jingle, fahrstuhl, auld]
+    if sys.argv[1:]: todo = [f for f in todo if f.__name__ in sys.argv[1:]]   # z.B. python3 make_songs.py techno
+    ps = [Process(target=f) for f in todo]
     [p.start() for p in ps]; [p.join() for p in ps]
     sys.exit(any(p.exitcode for p in ps))
