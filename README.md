@@ -4,7 +4,7 @@ Absichtlich schlechte Silvester-Homepage mit Einladung, Countdown, Songs, Bierau
 
 ## Auf dem Server starten
 
-Nötig ist nur Docker mit `docker compose`. Direkt auf dem Server:
+Direkt auf dem Server ausführen. Fehlt Docker, installiert das Skript es selbst:
 
 ```bash
 ./deploy.sh
