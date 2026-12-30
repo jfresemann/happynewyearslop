@@ -2,19 +2,16 @@
 
 Absichtlich schlechte Silvester-Homepage mit Einladung, Countdown, Songs, Bierautomat und Böllerbude.
 
-## Auf einen Server bringen
+## Auf dem Server starten
 
-Nötig ist Docker mit `docker compose` auf dem Server. Davor hängt ein Nginx Proxy Manager (NPM).
+Nötig ist nur Docker mit `docker compose`. Direkt auf dem Server:
 
 ```bash
-NETZ=npm_default ./deploy.sh user@server
+./deploy.sh
 ```
 
-`NETZ` ist das Docker-Netz des NPM (`docker network ls`). Im NPM: Scheme `http`, Host `silvester`, Port `80`.
-
-Läuft der NPM auf einer anderen Maschine, `NETZ` weglassen. Dann lauscht die Seite auf Port 8027 (änderbar mit `PORT=`).
-
-Update: gleicher Befehl nochmal. Entfernen: `./deploy.sh user@server --weg`
+Die Seite läuft dann auf Port 3000 (anderer Port: `PORT=8080 ./deploy.sh`).
+Update: `git pull`, dann nochmal `./deploy.sh`. Stoppen: `docker compose down`.
 
 ## Songs neu erzeugen
 

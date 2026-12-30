@@ -1,0 +1,9 @@
+name: silvester
+services:
+  web:
+    build: .
+    image: silvester
+    container_name: silvester
+    restart: unless-stopped
+    ports:
+      - "${PORT:-3000}:80"
