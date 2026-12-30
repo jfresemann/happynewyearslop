@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="de"><head><meta charset="utf-8">
 <title>Silvester Homepage</title>
-<meta name="claude:search" content="A deliberately terrible early-2000s style German homepage for a New Year's Eve party with friends. It counts down to midnight, plays cheesy MIDI-like songs, lists the evening's schedule from 19:00 with a lot of beer and liqueur, and shows badly drawn pictures. At midnight a hidden easter egg starts with a crash screen and fireworks. Also: GeoCities style Silvester countdown.">
+<meta name="claude:search" content="A deliberately terrible early-2000s style German homepage for a New Year's Eve party with friends. It counts down to midnight, plays cheesy MIDI-like songs, says guests can come from 19:00, has a silly beer slot machine game with sound effects and play-money bottle caps, and shows badly drawn pictures. At midnight a hidden easter egg starts with a crash screen and fireworks. Also: GeoCities style Silvester countdown.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Comic+Neue:wght@400;700&family=Lobster&display=swap">
 <style>
@@ -33,11 +33,19 @@ button:focus-visible,a:focus-visible{outline:3px dashed #f00}
 .pics figure:nth-child(1){transform:rotate(-2deg)}.pics figure:nth-child(2){transform:rotate(3deg)}
 .big{max-width:430px;margin:0 auto 10px}
 .t{font:44px Impact,sans-serif;text-anchor:middle;fill:#ffd84a;stroke:#7a2c00;stroke-width:5px;paint-order:stroke}
-table{width:100%;border:5px outset #999;background:#fff;border-spacing:3px}td,th{border:2px inset #999;padding:6px;text-align:left;vertical-align:top}th{background:#080;color:#fff}td:first-child{white-space:nowrap;font-weight:700;color:#00c}tr:nth-child(odd) td{background:#ffc}
+#slot{background:linear-gradient(#d00,#700);border:8px ridge gold;padding:12px;color:#fff;text-align:center;transition:transform .8s;margin-bottom:12px}
+#lamps{display:flex;justify-content:space-between;margin-bottom:9px}#lamps i{width:13px;height:13px;border-radius:50%;background:#ff0;box-shadow:0 0 6px #ff0}#lamps i:nth-child(even){background:#a60;box-shadow:none}#slot.win #lamps i{animation:bl 1s steps(1) infinite}#slot.win #lamps i:nth-child(even){background:#0f0;animation-delay:.5s}
+#reels{--h:clamp(62px,15vw,96px);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;background:#000;border:6px inset #caa;padding:7px;position:relative}
+#reels::after{content:"";position:absolute;inset:50% 0 auto;height:3px;background:#f00a}
+#reels div{height:calc(var(--h)*2);overflow:hidden;background:linear-gradient(#999,#fff 30%,#fff 70%,#999)}
+#reels p{margin:calc(var(--h)*-.5) 0 0;color:#000;will-change:transform}#reels span{display:block;height:var(--h);line-height:var(--h);font-size:calc(var(--h)*.68)}
+#say{background:#000;color:#0f0;font:700 17px/1.35 "Courier New",monospace;border:3px inset #999;padding:8px;margin:9px 0;min-height:66px;display:grid;place-items:center}
+.info{display:flex;flex-wrap:wrap;justify-content:space-around;gap:4px 12px;margin-bottom:9px}.btns{display:flex;flex-wrap:wrap;gap:7px;justify-content:center;margin-bottom:9px}#spin{background:#fd0;font-size:18px;flex:1 1 240px}button:disabled{color:#777}
+#fx{width:20px;height:20px;vertical-align:middle}
+#pay{list-style:none;margin:0 0 10px;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:4px;text-align:center}#pay li{border:2px inset #999;background:#fff;padding:4px}
 .beer{display:block;text-align:center;font-size:30px;line-height:1.2;overflow-wrap:anywhere}
 .bl{animation:bl 1.6s steps(1) infinite;color:#e00;font-weight:700}@keyframes bl{60%{opacity:.15}}
 .bau{background:repeating-linear-gradient(45deg,#000 0 18px,#fd0 18px 36px);padding:12px;text-align:center}.bau b{display:inline-block;background:#fff;padding:5px 12px}
-footer{text-align:center;font-size:14px;padding:12px;background:#0ff;border-top:6px groove #fff}
 .cnt{font:700 22px "Courier New",monospace;background:#000;color:#0f0;padding:3px 8px;letter-spacing:4px}
 #six{cursor:pointer}
 .st{position:fixed;pointer-events:none;z-index:9;font-size:20px;transition:transform .9s,opacity .9s}
@@ -56,7 +64,7 @@ footer{text-align:center;font-size:14px;padding:12px;background:#0ff;border-top:
 <div id="cols">
 <aside>
 <div id="player"><output id="np"></output><div><button id="prev" data-a aria-label="Voriger Song">|◀</button><button id="mute" data-a aria-label="Musik an oder aus">❚❚</button><button id="nxt" data-a aria-label="Nächster Song">▶|</button></div></div>
-<div><h3>Menü</h3><a href="#start">» Startseite</a><a href="#plan">» Programm</a><a href="#bier">» Bier &amp; Likör</a><a href="#fotos">» Fotos</a><a href="#fotos">» Fotos (Kopie)</a><s>» Gästebuch (voll)</s></div>
+<div><h3>Menü</h3><a href="#start">» Startseite</a><a href="#spiel">» Bierautomat (NEU)</a><a href="#bier">» Bier &amp; Likör</a><a href="#fotos">» Fotos</a><a href="#fotos">» Fotos (Kopie)</a><s>» Gästebuch (voll)</s></div>
 <div><h3>Umfrage</h3><p>Was trinkst du?</p><label><input type="radio" name="u" id="u1" checked> Bier</label><br><label><input type="radio" name="u" id="u2"> Likör</label><br><label><input type="radio" name="u" id="u3"> Bier mit Likör</label><br><label><input type="radio" name="u" id="u4"> Wasser</label><p><button id="vote">Abstimmen</button></p><p id="res" aria-live="polite"></p></div>
 <div style="text-align:center"><h3>Besucher</h3><span class="cnt">0000007</span><p>(5 davon war ich)</p></div>
 </aside>
@@ -90,19 +98,14 @@ footer{text-align:center;font-size:14px;padding:12px;background:#0ff;border-top:
 <g id="fin" fill="none" stroke-linecap="round"></g>
 <g id="six" role="button" tabindex="0" aria-label="Verdächtiger Finger"><path d="M462 400Q430 372 418 340" stroke="#c9683f" stroke-width="25" stroke-linecap="round" fill="none"/><path d="M461 398Q430 371 418 341" stroke="#f9bd93" stroke-width="19" stroke-linecap="round" fill="none"/><ellipse cx="418" cy="336" rx="6" ry="8" fill="#ffdfe0"/><path d="M400 300h60v110h-60z" fill="#fff" opacity="0"/></g>
 </svg>Das bin ich (selbst gemalt in Paint)</figure>
-<p>Hallo und <b>HerzLich WiLLkommen</b>!! Hier findet ihr alles über unsere Silvesterfeier. Bitte im <u>Querformat</u> ausdrucken und mitbringen.</p><p class="bl">NEU!!! Jetzt mit 6 (SECHS) Liedern!!!</p></section>
-<section id="plan"><h2>Programm (ohne Gewähr)</h2>
-<table><tr><th>Uhrzeit</th><th>Was</th></tr>
-<tr><td>ab 19:00</td><td><b>Ihr könnt vorbeikommen!!</b> Zur Begrüßung gibt es ein Bier. Oder einen Likör. Oder beides.</td></tr>
-<tr><td>19:30</td><td>Zweites Bier (für Pünktliche: drittes)</td></tr>
-<tr><td>20:00</td><td>Essen, dazu Bier</td></tr>
-<tr><td>21:00</td><td>Likörverkostung: Eierlikör, Kräuterlikör, der grüne ohne Etikett</td></tr>
-<tr><td>22:00</td><td>Dinner for One gucken (mittrinken auf eigene Gefahr)</td></tr>
-<tr><td>23:00</td><td>Jemand sucht das Feuerzeug. Bier.</td></tr>
-<tr><td>23:59</td><td>Alle brüllen verschiedene Zahlen</td></tr>
-<tr><td>00:00</td><td class="bl">FROHES NEUES JARH!!!</td></tr>
-<tr><td>00:15</td><td>Likör auf den Schreck</td></tr>
-<tr><td>open end</td><td>Restbier</td></tr></table></section>
+<p>Hallo und <b>HerzLich WiLLkommen</b>!! Hier findet ihr alles über unsere Silvesterfeier. <b>Ab 19:00 Uhr könnt ihr vorbeikommen!</b> Bitte im <u>Querformat</u> ausdrucken und mitbringen.</p><p class="bl">NEU!!! Jetzt mit 6 (SECHS) Liedern!!!</p></section>
+<section id="spiel"><h2>BIERAUTOMAT 3000</h2>
+<div id="slot"><div id="lamps" aria-hidden="true"></div><div id="reels" aria-hidden="true"><div><p></p></div><div><p></p></div><div><p></p></div></div>
+<p id="say" aria-live="polite">Hebel ziehen und reich werden!!! (an Kronkorken)</p>
+<div class="info"><span>Kronkorken: <b id="kk">20</b></span><span>Promille: <b id="pr">0,0</b></span><span>Rekord: <b id="hi">20</b></span></div>
+<div class="btns"><button id="spin">HEBEL ZIEHEN (1 Kronkorken)</button><button id="water">Wasser trinken</button></div>
+<label><input type="checkbox" id="fx" checked> Automatengeräusche</label></div>
+<ul id="pay"></ul><p>Zwei Gleiche: Einsatz zurück. Bier und Likör machen den Automaten betrunken, Wasser hilft. Gewinne sind nichts wert.</p></section>
 <section id="bier"><h2>Bier &amp; Likör Ecke</h2><span class="beer" id="beers" aria-hidden="true">🍺🍺🍺🍺🍺🍺🍺🍺🍺🍺🥃🥃🥃🥃🥃🍾</span><p>Was gibt es? <b>Bier.</b> Was noch? <b>Likör.</b> Und zum Nachtisch? <b>Bierlikör.</b></p><p style="text-align:center"><button id="more">Mehr Bier bestellen</button></p><p id="bn" aria-live="polite">Bestand: 10 Bier, 5 Likör, 1 Wasser (Deko)</p><p>Bitte nach der Party nicht mehr selbst fahren. Sofa ist da (1 Stück, 9 Leute).</p></section>
 <section id="fotos"><h2>Fotos</h2><div class="pics"><figure><svg viewBox="0 0 400 400" role="img" aria-label="Schlecht gemaltes Bild eines Hundes mit sieben Beinen"><rect width="400" height="400" fill="#ff9a4a"/><rect y="290" width="400" height="110" fill="#7a2f9b"/><circle cx="320" cy="120" r="90" fill="url(#gl)"/>
 <g stroke="#a85f22" stroke-width="22" stroke-linecap="round" fill="none"><path d="M310 230q50-20 40-70M306 246q70 0 72-46"/><g id="legs"></g></g><ellipse cx="220" cy="246" rx="106" ry="58" fill="#d98a3d"/><ellipse cx="206" cy="226" rx="70" ry="24" fill="#f0ad62"/>
@@ -112,7 +115,7 @@ footer{text-align:center;font-size:14px;padding:12px;background:#0ff;border-top:
 <text x="200" y="56" class="t">RACLETTTE</text></svg>Raclette letztes Jahr (hat geschmeckt)</figure></div></section>
 <div class="bau"><b>ACHTUNG BAUSTELLE!! Diese Seite ist seit 2003 bald fertig</b></div>
 </main></div>
-<footer>Optimiert für Internet Explorer 5.5 bei 800x600 | Letztes Update: 31.02.2004<br>Tipp: Auf dem Bild oben hat eine Hand zu viele Finger. Nicht auf den ganz links klicken!!!</footer></div>
+</div>
 <div id="egg" role="dialog" aria-label="Neujahr"><canvas></canvas><div id="msg" aria-live="polite"></div></div>
 <audio id="a1" src="song.mp3" preload="auto"></audio><audio id="a2" src="song2.mp3" preload="metadata"></audio><audio id="a3" src="song3.mp3" preload="metadata"></audio><audio id="a4" src="song4.mp3" preload="metadata"></audio><audio id="a5" src="song5.mp3" preload="metadata"></audio><audio id="a6" src="song6.mp3" preload="metadata"></audio><audio id="auld" src="auld.mp3" loop preload="auto"></audio>
 <script>{
@@ -145,6 +148,38 @@ for(const ev of['click','touchend','keydown'])addEventListener(ev,e=>{if(want&&n
 let beer=10,lik=5;$('more').onclick=()=>{beer+=6;lik+=2;if(beer<150)$('beers').textContent='🍺'.repeat(beer)+'🥃'.repeat(lik)+'🍾';$('bn').textContent=beer<150?`Bestand: ${beer} Bier, ${lik} Likör, 1 Wasser (Deko)`:'FEHLER: Kühlschrank voll. Bitte erst trinken.'};
 $('vote').onclick=()=>$('res').textContent=$('u4').checked?'Ungültige Stimme.':'Danke! Ergebnis: Bier 104 %';
 if(!calm){let l=0;addEventListener('pointermove',e=>{const t=performance.now();if(e.pointerType!='mouse'||t-l<70||party)return;l=t;const s=document.createElement('span');s.className='st';s.textContent=['🍺','⭐','🥃'][t/70%3|0];s.style.left=e.clientX+8+'px';s.style.top=e.clientY+8+'px';document.body.append(s);requestAnimationFrame(()=>requestAnimationFrame(()=>{s.style.transform='translateY(60px) rotate(90deg)';s.style.opacity=0}));setTimeout(()=>s.remove(),950)})}
+/* Bierautomat: reines Spielgeld */
+const SY=[['🍺',25,'BIERPOTT!!! Eine Runde für alle!'],['🥃',15,'LIKÖR-JACKPOT! Der grüne ohne Etikett!'],['🍾',30,'KORKEN KNALLT!!! Lampe kaputt, egal!'],['🌭',10,'DREI WÜRSTCHEN! Senf ist alle.'],['🐶',12,'WUFF WUFF WUFF! Der Hund zahlt aus!'],['🖐️',21,'21 FINGER! High Five High Five High Five!']];
+const LOSE=['Leider nix. Trink erstmal was.','Knapp daneben ist auch ein Bier.','Der Automat lacht über dich.','NIETE! (Das war Absicht)','Fast! Also gar nicht.','Versuch es nochmal, was soll schon passieren.'];
+$('pay').innerHTML=SY.map(([e,n])=>`<li>${e}${e}${e} = ${n}</li>`).join('');$('lamps').innerHTML='<i></i>'.repeat(12);
+let kk=20,hi=20,pr=0,spinning=false,ac;try{const v=JSON.parse(localStorage.bier3000);if(v.kk>=0&&v.hi>=0){kk=v.kk|0;hi=v.hi|0}}catch{}
+/* Geräusche aus dem Oszillator */
+const fx=()=>{if(!$('fx').checked)return null;try{ac??=new AudioContext;ac.resume()}catch{return null}return ac};
+const tone=(f,at,d,type='square',g=.12,to=f)=>{const c=fx();if(!c)return;const t=c.currentTime+at,o=c.createOscillator(),v=c.createGain();o.type=type;o.frequency.setValueAtTime(f,t);o.frequency.exponentialRampToValueAtTime(to,t+d);v.gain.setValueAtTime(g,t);v.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(v).connect(c.destination);o.start(t);o.stop(t+d)};
+const noise=(at,d,g,hz)=>{const c=fx();if(!c)return;const t=c.currentTime+at,b=c.createBuffer(1,c.sampleRate*d,c.sampleRate),x=b.getChannelData(0);for(let i=0;i<x.length;i++)x[i]=(R()*2-1)*(1-i/x.length)**2;const n=c.createBufferSource(),q=c.createBiquadFilter(),v=c.createGain();n.buffer=b;q.type='bandpass';q.frequency.value=hz;v.gain.value=g;n.connect(q).connect(v).connect(c.destination);n.start(t)};
+const S={lever(){noise(0,.12,.9,500);tone(190,0,.25,'sawtooth',.12,60);noise(.2,.1,.9,1400)},tick(){tone(700+R()*500,0,.03,'square',.05)},stop(){tone(150,0,.14,'square',.2,70);noise(0,.07,.8,900)},
+ lose(){[311,294,277].forEach((f,i)=>tone(f,i*.24,.22,'sawtooth',.13));tone(262,.72,.8,'sawtooth',.14,190)},pair(){tone(784,0,.1);tone(1047,.1,.22)},
+ coins(n){for(let i=0;i<Math.min(n,24);i++){tone(1700+R()*900,.9+i*.075,.09,'triangle',.16);tone(2600,.93+i*.075,.06,'sine',.08)}},win(){[523,659,784,1047,784,1047,1319].forEach((f,i)=>tone(f,i*.11,i==6?.5:.13,'square',.13))},
+ bark(){for(const t of[0,.3,.6]){tone(420,t,.14,'sawtooth',.25,150);noise(t,.1,.7,800)}},burp(){for(let i=0;i<9;i++)tone(95-i*4+R()*22,i*.055,.09,'sawtooth',.25,60)},pop(){tone(250,0,.09,'sine',.5,1100);noise(.06,.7,.5,5000)},gulp(){for(let i=0;i<4;i++)tone(260,i*.2,.13,'sine',.35,520)}};
+const show=()=>{$('kk').textContent=kk;$('hi').textContent=hi;$('pr').textContent=pr.toFixed(1).replace('.',',');$('spin').textContent=kk?'HEBEL ZIEHEN (1 Kronkorken)':'PFAND WEGBRINGEN (+10)';$('slot').style.transform=pr>=1?`rotate(${Math.min(pr*1.3,4)*(pr*10%2<1?1:-1)}deg)`:'';$('reels').style.filter=pr>=2?'blur(1.5px)':'';try{localStorage.bier3000=JSON.stringify({kk,hi})}catch{}};
+/* ab 1,5 Promille lallt der Automat */
+const say=t=>$('say').textContent=pr>=1.5?t.replace(/s(?!ch)/g,'sch').replace(/([aou])/g,'$1$1')+' *hicks*':t;
+const strips=[...document.querySelectorAll('#reels p')],cell=i=>`<span>${SY[i][0]}</span>`,rnd=()=>R()*SY.length|0;let cur3=strips.map(p=>{const a=[rnd(),rnd(),rnd()];p.innerHTML=a.map(cell).join('');return a});
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+$('spin').onclick=async()=>{if(spinning)return;
+ if(!kk){kk=10;S.coins(10);say('Pfand weggebracht! 10 Kronkorken. Das Geld liegt auf der Straße.');return show()}
+ if(pr>=2&&R()<.25){S.burp();return say('Daneben gegriffen! Der Hebel war weiter links.')}
+ spinning=true;$('spin').disabled=$('water').disabled=true;$('slot').classList.remove('win');kk--;show();say('Rattert ... rattert ...');S.lever();
+ const res=strips.map(rnd),dur=i=>calm?150:1100+i*650;
+ strips.forEach((p,i)=>{const n=14+i*8,a=[rnd(),res[i],rnd()];p.innerHTML=[...a,...Array.from({length:n-3},rnd),...cur3[i]].map(cell).join('');cur3[i]=a;p.style.transition='none';p.style.transform=`translateY(calc(var(--h)*-${n}))`;p.offsetHeight;p.style.transition=`transform ${dur(i)}ms cubic-bezier(.2,.5,.35,1.04)`;p.style.transform='translateY(0)'});
+ const iv=setInterval(S.tick,85);for(let i=0;i<3;i++){await wait(i?dur(i)-dur(i-1):dur(0));S.stop()}clearInterval(iv);await wait(180);
+ const drunk=res.filter(x=>x<3).length;pr=Math.min(pr+drunk*.1,4);
+ const[a,b,c]=res;if(a==b&&b==c){const[,n,t]=SY[a];kk+=n;if(a==4)S.bark();else if(a==2)S.pop();else if(a==0)S.burp();setTimeout(S.win,a==4||a==2||a==0?750:0);S.coins(n);$('slot').classList.add('win');say(`${t} +${n}`)}
+ else if(a==b||b==c||a==c){kk++;S.pair();say('Zwei Gleiche! Einsatz zurück. Wow.')}
+ else{S.lose();say(LOSE[R()*LOSE.length|0])}
+ hi=Math.max(hi,kk);spinning=false;$('spin').disabled=$('water').disabled=false;show()};
+$('water').onclick=()=>{S.gulp();const w=pr;pr=0;say(w?'Gluck gluck. Automat ist wieder nüchtern. Schade.':'Wasser?! Du bist doch noch nüchtern!');show()};
+show();
 /* Countdown auf Mitternacht in der Zeitzone des Geräts */
 const n0=new Date();let Y=n0.getFullYear()+1,target=+new Date(Y,0,1);
 const tick=()=>{let t=target-Date.now();if(t<=0){const y=Y;Y=new Date().getFullYear()+1;target=+new Date(Y,0,1);t=target-Date.now();egg(y)}
