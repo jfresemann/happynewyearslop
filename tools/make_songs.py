@@ -1,4 +1,4 @@
-"""Rendert song.mp3 (Slop-Hymne) und auld.mp3 (Easter Egg).
+"""Rendert song.mp3 (instrumental), song2.mp3 (Bier-Polka) und auld.mp3 (Easter Egg).
 Braucht: espeak-ng, ffmpeg, pip install numpy scipy pyworld"""
 import subprocess, tempfile, os, sys
 from concurrent.futures import ThreadPoolExecutor
@@ -73,6 +73,23 @@ def vocals(mix, lines, spb, tr=0, voice="de", layers=((0, 0, 1.),), g=.5):
         for (w, n, at, lg), y in zip(jobs, ex.map(lambda j: sing(j[0], j[1], spb, voice), jobs)):
             mix.add(y, at, g * lg)
 
+def flute(m, d):
+    """billige Blockfloete, leicht verstimmt, rutscht in den Ton"""
+    n = int(d * SR); t = np.arange(n) / SR
+    m = m + rng.normal(0, .16)
+    f = hz(m) * (1 - .05 * np.exp(-t * 35)) * (1 + .007 * np.sin(2 * np.pi * 5.5 * t) * np.minimum(1, t * 4))
+    ph = 2 * np.pi * np.cumsum(f) / SR
+    y = np.sin(ph) + .28 * np.sin(2 * ph) + .16 * np.sin(3 * ph) + hp(rng.normal(size=n), 3000) * .03
+    return y * env(n, .015, .04)
+
+def lead(mix, lines, spb, tr=0, g=.4):
+    for start, words in lines:
+        at = start
+        for w, notes in words:
+            for m, d in notes:
+                if w: mix.add(flute(m + tr, d * spb / 2 * .92), at * spb / 2, g)
+                at += d
+
 def write(mix, name, tail=.0):
     x = mix.b; d = int(.21 * SR); wet = x.copy()
     for k in range(1, 4): wet[d * k:] += x[:-d * k] * .16 / k
@@ -98,11 +115,10 @@ def slop():
       (48, [("tanzen", [(70,1),(70,1)]), ("durch", [(72,1)]), ("den", [(72,1)]), ("Zeit", [(74,2)]), ("und", [(72,1)]), ("Raum", [(77,6)])]),
     ]
     sh = lambda L, b: [(s + b * 8, w) for s, w in L]
-    lay = ((0, 0, 1.), (4, .012, .22), (-12, .02, .35))
-    vocals(mx, sh(verse, 2), spb, 0, g=.62)
-    vocals(mx, sh(chorus, 10), spb, 0, layers=lay)
-    vocals(mx, sh(chorus, 22), spb, 2, layers=lay)      # die obligatorische Rueckung
-    mx.add(speak("Als Sprachmodell kann ich nicht feiern. Aber ich kann dir dabei helfen! Hier sind drei Vorschläge:", "de", 175), 18 * bar, 1.1)
+    lead(mx, sh(verse, 2), spb, 12)
+    lead(mx, sh(chorus, 10), spb, 0)
+    lead(mx, sh(chorus, 22), spb, 2)      # die obligatorische Rueckung
+    lead(mx, sh([(0, [("x", [(77,3),(76,1),(74,2),(72,2),(70,3),(69,1),(67,4)])]), (16, [("x", [(69,2),(70,2),(72,4),(74,2),(76,2),(77,2)])])], 18), spb, 0)
     prog = [53, 48, 50, 46]                              # I V vi IV, was sonst
     qual = {53: (0,4,7), 48: (0,4,7), 50: (0,3,7), 46: (0,4,7)}
     K, C, H = kick(), clap(), hat()
@@ -129,6 +145,24 @@ def slop():
     for b in (10, 22):
         for o in (0, .16, .32): mx.add(airhorn(.13 if o < .3 else .6), b * bar + o, .2)
     write(mx, "song.mp3")
+
+def polka():
+    """zweiter Song: kurze Bier-Polka, Tuba + Quetschkommode + Floete"""
+    spb = 60 / 152; mx = Mix(24 * 2 * spb)
+    A = [(67,1),(67,1),(72,2),(76,1),(74,1),(72,2), (74,1),(74,1),(71,2),(67,4), (67,1),(69,1),(71,2),(74,1),(77,1),(74,2), (76,1),(74,1),(72,2),(72,4)]
+    B = [(79,2),(76,1),(76,1),(79,2),(76,2), (77,2),(74,1),(74,1),(77,4), (74,1),(76,1),(77,1),(74,1),(71,2),(67,2), (72,2),(76,1),(79,1),(84,4)]
+    lead(mx, [(0, [("x", A)]), (32, [("x", B)]), (64, [("x", [(m + 2, d) for m, d in B])])], spb, 0, .42)
+    ch = [48,48,43,43,43,43,48,48, 48,48,41,41,43,43,48,48]
+    ch += [c + 2 for c in ch[8:]]
+    K, C = kick(), clap()
+    for b, r in enumerate(ch):
+        at = b * 2 * spb
+        for k in range(2):
+            mx.add(lp(saw(r - 12 + (7 if k else 0) + 12 * (r < 43 and k == 0), spb * .5), 420), at + k * spb, .8)
+            for i in (12, 16, 19): mx.add(lp(saw(r + i, spb * .3, (-.15, .16)), 2600), at + (k + .5) * spb, .2)
+            mx.add(K, at + k * spb, .5); mx.add(C, at + (k + .5) * spb, .3)
+    mx.add(airhorn(.5), 47 * spb, .2)
+    write(mx, "song2.mp3")
 
 def auld():
     spb = 60 / 104; pick = 2
@@ -157,6 +191,6 @@ def auld():
 
 if __name__ == "__main__":
     from multiprocessing import Process
-    ps = [Process(target=f) for f in (slop, auld)]
+    ps = [Process(target=f) for f in (slop, polka, auld)]
     [p.start() for p in ps]; [p.join() for p in ps]
     sys.exit(any(p.exitcode for p in ps))

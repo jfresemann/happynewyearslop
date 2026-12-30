@@ -1,72 +1,69 @@
 <!DOCTYPE html>
 <html lang="de"><head><meta charset="utf-8">
-<title>Frohes neues Jahr 20227</title>
-<meta name="claude:search" content="A deliberately awful AI slop parody page in German that counts down to New Year. It has a purple gradient, too many emojis, a wrongly drawn AI picture with a seven-finger hand, a gallery of broken AI party pictures, leaked prompts, a poem that fails to rhyme and a badly sung robot song. At midnight a hidden easter egg starts with fireworks. Also: Silvester countdown, New Year's Eve joke page.">
+<title>Silvester Homepage</title>
+<meta name="claude:search" content="A deliberately terrible early-2000s style German homepage for a New Year's Eve party with friends. It counts down to midnight, plays cheesy MIDI-like songs, lists the evening's schedule from 19:00 with a lot of beer and liqueur, and shows badly drawn pictures. At midnight a hidden easter egg starts with a crash screen and fireworks. Also: GeoCities style Silvester countdown.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&family=Lobster&family=Comic+Neue:wght@400;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Comic+Neue:wght@400;700&family=Lobster&display=swap">
 <style>
-:root{color-scheme:dark}
+:root{color-scheme:light}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:#4b1fa8 linear-gradient(135deg,#667eea,#764ba2 35%,#c13fb5 70%,#4b1fa8) fixed;color:#fff;font:16px/1.6 Poppins,system-ui,sans-serif;overflow-x:clip;padding-bottom:110px}
-.w{max-width:1120px;margin:auto;padding:0 18px}
-nav{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px 0}
-nav b{font-size:19px}
-button{font:600 16px Poppins,system-ui,sans-serif;color:#fff;border:0;border-radius:99px;min-height:46px;padding:10px 24px;cursor:pointer;background:linear-gradient(90deg,#ff5fa2,#8b5cf6,#22d3ee);box-shadow:0 8px 28px #ff5fa288}
-button:hover{transform:scale(1.05)}
-button:focus-visible,a:focus-visible{outline:3px solid #fff;outline-offset:3px}
-.ghost{background:#ffffff2b;box-shadow:none;border:1px solid #ffffff66}
-.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:32px;align-items:center;padding:18px 0 40px}
-.pill{display:inline-block;background:#ffffff2b;border:1px solid #ffffff66;border-radius:99px;padding:4px 14px;font-size:14px}
-h1{font-size:clamp(34px,5.6vw,58px);line-height:1.08;margin:14px 0;font-weight:800;background:linear-gradient(90deg,#fff,#ffe37a,#ff9de0,#9df3ff);-webkit-background-clip:text;background-clip:text;color:transparent}
-h2{font-size:clamp(26px,4vw,40px);line-height:1.15;text-align:center;margin:56px 0 24px}
-.cd{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:22px 0}
-.cd div,.card{background:#ffffff24;border:1px solid #ffffff55;border-radius:22px;box-shadow:0 10px 34px #2a0a6a66}
-.cd div{text-align:center;padding:12px 4px}
-.cd b{display:block;font-size:clamp(30px,5.4vw,52px);line-height:1.1;font-variant-numeric:tabular-nums}
-.cd span{font-size:13px}
-.row{display:flex;flex-wrap:wrap;gap:12px}
-figure{margin:0}figure svg{display:block;width:100%;height:auto;border-radius:28px;box-shadow:0 20px 60px #1c0550aa}
-figcaption{font-size:13px;text-align:center;margin-top:8px}
+body{margin:0;color:#000;font:17px/1.45 "Comic Sans MS","Comic Neue",cursive;overflow-x:clip;background:#000050 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='110' height='110'%3E%3Cg fill='%23fff'%3E%3Ccircle cx='12' cy='18' r='1.5'/%3E%3Ccircle cx='80' cy='9' r='1'/%3E%3Ccircle cx='50' cy='90' r='1.2'/%3E%3C/g%3E%3Cpath d='M70 50l3 8 8 3-8 3-3 8-3-8-8-3 8-3z' fill='%23ffff00'/%3E%3Cpath d='M22 66l2 5 5 2-5 2-2 5-2-5-5-2 5-2z' fill='%2300ffff'/%3E%3C/svg%3E")}
+#page{max-width:980px;margin:12px auto;border:8px ridge #c0c0c0;background:#c0c0c0}
+header{background:linear-gradient(90deg,red,orange,yellow,lime,cyan,violet);text-align:center;padding:14px 8px;border-bottom:6px groove #fff}
+h1{margin:0;font:900 clamp(32px,7vw,66px)/1 Impact,"Arial Black",sans-serif;color:#ff0;-webkit-text-stroke:2px #00f;text-shadow:3px 3px 0 #f0f,6px 6px 0 #0008;transform:skewX(-9deg) rotate(-1.5deg)}
+header p{margin:14px 0 0;font-weight:700}
+.mq{overflow:hidden;white-space:nowrap;background:#000;color:#0f0;font:700 18px "Courier New",monospace;padding:7px 0;display:flex}
+.mq span{flex:none;animation:mq 26s linear infinite}@keyframes mq{to{transform:translateX(-100%)}}
+#cols{display:grid;grid-template-columns:200px minmax(0,1fr);gap:8px;padding:8px}
+aside>div,section{border:4px outset #eee;padding:10px;margin-bottom:8px}
+aside>div{background:#ff9;font-size:15px}aside h3{margin:0 0 6px;background:#00f;color:#fff;text-align:center;font-size:16px}
+aside a{display:block;color:#00f;padding:7px 0}a:visited{color:#808}
+section{background:#fff}section:nth-of-type(2){background:#cff}section:nth-of-type(3){background:#fcf}section:nth-of-type(4){background:#ff6}
+h2{margin:0 0 10px;font:700 27px/1.15 "Times New Roman",serif;color:#c00;text-decoration:underline;text-align:center}
+p{margin:0 0 10px}
+.cd{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;background:#000;border:6px inset #ccc;padding:9px;text-align:center;color:#f00;margin-bottom:10px}
+.cd b{display:block;font:700 clamp(32px,7vw,58px)/1 "Courier New",monospace;text-shadow:0 0 9px #f00}
+.cd span{font-size:14px;color:#ff0}.cd p{grid-column:1/-1;margin:6px 0 0;color:#0f0}
+button{font:700 16px Tahoma,Arial,sans-serif;background:#c0c0c0;color:#000;border:3px outset #fff;min-height:44px;padding:6px 14px;cursor:pointer}button:active{border-style:inset}
+button:focus-visible,a:focus-visible{outline:3px dashed #f00}
+#player{background:#223;color:#0f0;border:4px outset #99a;font-family:"Courier New",monospace}
+#player output{display:block;background:#000;padding:6px;border:2px inset #667;font-size:14px;min-height:50px;margin-bottom:6px;overflow-wrap:anywhere}
+#player div{display:flex;gap:4px}#player button{flex:1;padding:4px}
+.pics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}figure{margin:0;border:6px ridge gold;background:#fff;padding:6px;text-align:center;font-size:15px}figure svg{display:block;width:100%;height:auto}
+.pics figure:nth-child(1){transform:rotate(-2deg)}.pics figure:nth-child(2){transform:rotate(3deg)}
+.big{max-width:430px;margin:0 auto 10px}
+.t{font:44px Impact,sans-serif;text-anchor:middle;fill:#ffd84a;stroke:#7a2c00;stroke-width:5px;paint-order:stroke}
+table{width:100%;border:5px outset #999;background:#fff;border-spacing:3px}td,th{border:2px inset #999;padding:6px;text-align:left;vertical-align:top}th{background:#080;color:#fff}td:first-child{white-space:nowrap;font-weight:700;color:#00c}tr:nth-child(odd) td{background:#ffc}
+.beer{display:block;text-align:center;font-size:30px;line-height:1.2;overflow-wrap:anywhere}
+.bl{animation:bl 1.6s steps(1) infinite;color:#e00;font-weight:700}@keyframes bl{60%{opacity:.15}}
+.bau{background:repeating-linear-gradient(45deg,#000 0 18px,#fd0 18px 36px);padding:12px;text-align:center}.bau b{display:inline-block;background:#fff;padding:5px 12px}
+footer{text-align:center;font-size:14px;padding:12px;background:#0ff;border-top:6px groove #fff}
+.cnt{font:700 22px "Courier New",monospace;background:#000;color:#0f0;padding:3px 8px;letter-spacing:4px}
 #six{cursor:pointer}
-.g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
-.card{padding:22px}.card p{margin:0}
-.gen{text-align:center;max-width:760px;margin:auto}
-footer{text-align:center;font-size:14px;padding:50px 0 20px}
-#cookie{position:fixed;inset:auto 0 0;z-index:5;background:#2a0f66;border-top:2px solid #ff9de0;padding:12px 18px}
-#cookie .w{display:flex;gap:14px;align-items:center;justify-content:space-between;padding:0}
-#cookie p{margin:0;font-size:14px;line-height:1.45}
-#cookie button{flex:none}
-.em{position:fixed;bottom:-60px;font-size:30px;pointer-events:none;animation:up linear infinite;z-index:0}
-@keyframes up{to{transform:translateY(-115vh) rotate(340deg)}}
-main,nav,footer{position:relative;z-index:1}
-#fc{grid-column:1/-1;margin:0;text-align:center;font-size:18px}
-.mq{display:flex;width:100vw;margin-left:calc(50% - 50vw);overflow:hidden;white-space:nowrap;background:#ffe600;color:#d4006a;font:700 24px "Comic Sans MS","Comic Neue",cursive;padding:8px 0;transform:rotate(-1.5deg)}
-.mq span{flex:none;animation:mq 22s linear infinite}@keyframes mq{to{transform:translateX(-100%)}}
-.cs{font-family:"Comic Sans MS","Comic Neue",cursive}.poem{color:#ffff5c;background:#00a86b;border:6px dashed #ff4fa0;transform:rotate(1.2deg);font-size:19px}.poem p+p{margin-top:16px}
-.pics figure{padding:12px}.pics figure:nth-child(1){transform:rotate(-2.5deg)}.pics figure:nth-child(2){transform:translateY(16px) rotate(1.5deg)}.pics figure:nth-child(3){transform:rotate(3deg)}.pics svg{border-radius:14px;box-shadow:none}.pics figcaption{font-size:15px}
-.t{font:44px Impact,Poppins,sans-serif;text-anchor:middle;fill:#ffd84a;stroke:#7a2c00;stroke-width:5px;paint-order:stroke}
-.left{text-align:left;overflow-wrap:anywhere}.last{margin-top:40px}
-/* Easter Egg */
-#egg{position:fixed;inset:0;z-index:20;background:#050714;display:none;place-items:center;text-align:center;overflow:auto}
-#egg.on{display:grid}
-#egg canvas{position:fixed;inset:0;width:100%;height:100%}
-#msg{position:relative;padding:24px;max-width:720px;text-shadow:0 2px 14px #000}
-#msg pre{font:15px/1.6 ui-monospace,Menlo,monospace;text-align:left;white-space:pre-wrap;color:#9dffb0;margin:0}
-#msg h2{font:400 clamp(46px,11vw,104px)/1.05 Lobster,Georgia,serif;margin:0 0 14px}
-#msg p{font-size:18px;margin:0 0 20px}
-@media(max-width:760px){.hero,.g{grid-template-columns:minmax(0,1fr)}#cookie .w{flex-wrap:wrap}.hero{padding-top:4px}}
-@media(prefers-reduced-motion:reduce){.em{display:none}.mq span{animation:none}button:hover{transform:none}}
+.st{position:fixed;pointer-events:none;z-index:9;font-size:20px;transition:transform .9s,opacity .9s}
+#egg{position:fixed;inset:0;z-index:20;background:#0000a8;color:#fff;display:none;place-items:center;text-align:center;overflow:auto}
+#egg.on{display:grid}#egg canvas{position:fixed;inset:0;width:100%;height:100%;display:none}#egg.fw{background:#050714}#egg.fw canvas{display:block}
+#msg{position:relative;padding:24px;max-width:740px}
+#msg pre{font:700 16px/1.6 "Courier New",monospace;text-align:left;white-space:pre-wrap;margin:0}
+#msg h2{font:400 clamp(46px,11vw,104px)/1.05 Lobster,Georgia,serif;margin:0 0 14px;color:#fff;text-decoration:none;text-shadow:0 2px 14px #000}
+#msg p{font-size:19px;margin:0 0 20px;text-shadow:0 2px 8px #000}
+@media(max-width:700px){#cols{grid-template-columns:minmax(0,1fr)}#page{margin:0;border-width:4px}aside{display:contents}aside>div{order:2;margin:0}#player{order:0}main{order:1}.cd span{font-size:13px}}
+@media(prefers-reduced-motion:reduce){.mq span,.bl{animation:none}}
 </style></head><body>
-<div class="w"><nav><b>✨🎆 Sylvester 20227 🎆✨</b><button id="mute" class="ghost">🔊 Hymne an</button></nav>
+<div id="page">
+<header><h1>SILVESTER HOMEPAGE!!!</h1><p>~*~ HerzLich WiLLkommen auf unserer Hompage ~*~</p></header>
+<div class="mq" aria-hidden="true"><span>+++ PARTY AB 19:00 UHR +++ BIER IST DA +++ LIKÖR IST AUCH DA +++ NOCH MEHR BIER IST UNTERWEGS +++ WER DAS LIEST HOLT EIS +++ GUTEN RUTSCH INS NEUE JARH &nbsp;</span><span>+++ PARTY AB 19:00 UHR +++ BIER IST DA +++ LIKÖR IST AUCH DA +++ NOCH MEHR BIER IST UNTERWEGS +++ WER DAS LIEST HOLT EIS +++ GUTEN RUTSCH INS NEUE JARH &nbsp;</span></div>
+<div id="cols">
+<aside>
+<div id="player"><output id="np"></output><div><button id="prev" data-a aria-label="Voriger Song">|◀</button><button id="mute" data-a aria-label="Musik an oder aus">❚❚</button><button id="nxt" data-a aria-label="Nächster Song">▶|</button></div></div>
+<div><h3>Menü</h3><a href="#start">» Startseite</a><a href="#plan">» Programm</a><a href="#bier">» Bier &amp; Likör</a><a href="#fotos">» Fotos</a><a href="#fotos">» Fotos (Kopie)</a><s>» Gästebuch (voll)</s></div>
+<div><h3>Umfrage</h3><p>Was trinkst du?</p><label><input type="radio" name="u" id="u1" checked> Bier</label><br><label><input type="radio" name="u" id="u2"> Likör</label><br><label><input type="radio" name="u" id="u3"> Bier mit Likör</label><br><label><input type="radio" name="u" id="u4"> Wasser</label><p><button id="vote">Abstimmen</button></p><p id="res" aria-live="polite"></p></div>
+<div style="text-align:center"><h3>Besucher</h3><span class="cnt">0000007</span><p>(5 davon war ich)</p></div>
+</aside>
 <main>
-<section class="hero"><div>
-<span class="pill">🚀 Final_final_v7_NEU(2).png</span>
-<h1>Liebe {{FREUNDE}}, taucht ein in die Magie von <span id="yr">2027</span>&nbsp;✨</h1>
-<p>Gerne! Hier ist ein **herzlicher, witziger** Neujahrsgruß für deine Freunde: Freundschaft ist nicht nur ein Wort – sie ist ein <strong>lebendiger Teppich</strong> aus Raclette. 🧀🧠💫</p>
-<div class="cd" role="timer"><div><b id="d">0</b><span>Tage 📅</span></div><div><b id="h">00</b><span>Stunden ⏰</span></div><div><b id="m">00</b><span>Minutten ⏳</span></div><div><b id="s">00</b><span>Sekumden 🔥</span></div><p id="fc">Finger bis Mitternacht: <strong id="f">7</strong> 🖐️</p></div>
-<div class="row"><button id="play">🎵 Song entfesseln</button><button id="run" class="ghost">Nicht drücken 🥺</button></div>
-</div>
-<figure><svg viewBox="0 0 600 620" role="img" aria-label="Fehlerhaftes KI-Bild: ein zu glatter Mann mit sieben Fingern, zu vielen Zähnen und einer falschen Uhr">
+<section id="start"><h2>Countdown bis <span id="yr">2027</span></h2>
+<div class="cd" role="timer"><div><b id="d">0</b><span>Tage</span></div><div><b id="h">00</b><span>Stunden</span></div><div><b id="m">00</b><span>Minutten</span></div><div><b id="s">00</b><span>Sekunden</span></div><p>Das sind noch ca. <b id="f" style="display:inline;font-size:20px;color:#0f0;text-shadow:none">0</b> Bier!</p></div>
+<figure class="big"><svg viewBox="0 0 600 620" role="img" aria-label="Schlecht gemaltes Bild: ein Mann mit sieben Fingern, zu vielen Zähnen und einer falschen Uhr">
 <defs>
 <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#0b2a5b"/><stop offset=".55" stop-color="#7a2f9b"/><stop offset="1" stop-color="#ff9a4a"/></linearGradient>
 <radialGradient id="sk" cx=".38" cy=".3" r=".85"><stop stop-color="#ffe9d2"/><stop offset=".5" stop-color="#f7b58a"/><stop offset="1" stop-color="#c9683f"/></radialGradient>
@@ -92,31 +89,34 @@ main,nav,footer{position:relative;z-index:1}
 <path d="M452 482q-14-74 28-92h50q28 26 6 98z" fill="url(#sk)"/>
 <g id="fin" fill="none" stroke-linecap="round"></g>
 <g id="six" role="button" tabindex="0" aria-label="Verdächtiger Finger"><path d="M462 400Q430 372 418 340" stroke="#c9683f" stroke-width="25" stroke-linecap="round" fill="none"/><path d="M461 398Q430 371 418 341" stroke="#f9bd93" stroke-width="19" stroke-linecap="round" fill="none"/><ellipse cx="418" cy="336" rx="6" ry="8" fill="#ffdfe0"/><path d="M400 300h60v110h-60z" fill="#fff" opacity="0"/></g>
-</svg><figcaption>„Fröhlicher Mann, realistisch, 8k, korrekte Hände“</figcaption></figure></section>
-
-<div class="mq" aria-hidden="true"><span>🎉 GUTEN RUTSCH INS NEUE JARH 🥂 HAPPY NEUES 2026 🎆 PROSIT NEUJAHR NEUJAHR NEUJAHR 🖐️ FROHE OSTERN 🐣 &nbsp;</span><span>🎉 GUTEN RUTSCH INS NEUE JARH 🥂 HAPPY NEUES 2026 🎆 PROSIT NEUJAHR NEUJAHR NEUJAHR 🖐️ FROHE OSTERN 🐣 &nbsp;</span></div>
-<h2>Unsere schönsten Erinnerungen 📸 (100 % echt)</h2>
-<section class="g pics">
-<figure class="card"><svg viewBox="0 0 400 400" role="img" aria-label="Fehlerhaftes KI-Gruppenfoto mit verschmolzenen Gesichtern"><rect width="400" height="400" fill="url(#sky)"/><g id="grp"></g><text x="200" y="52" class="t">BESTE FREUDNE</text></svg><figcaption>Wir fünf letztes Jahr! (Wer ist der in der Mitte?)</figcaption></figure>
-<figure class="card"><svg viewBox="0 0 400 400" role="img" aria-label="Fehlerhaftes KI-Bild eines Hundes mit sieben Beinen"><rect width="400" height="400" fill="#ff9a4a"/><rect y="290" width="400" height="110" fill="#7a2f9b"/><circle cx="320" cy="120" r="90" fill="url(#gl)"/>
+</svg>Das bin ich (selbst gemalt in Paint)</figure>
+<p>Hallo und <b>HerzLich WiLLkommen</b>!! Hier findet ihr alles über unsere Silvesterfeier. Bitte im <u>Querformat</u> ausdrucken und mitbringen.</p><p class="bl">NEU!!! Jetzt mit Musik!!!</p></section>
+<section id="plan"><h2>Programm (ohne Gewähr)</h2>
+<table><tr><th>Uhrzeit</th><th>Was</th></tr>
+<tr><td>ab 19:00</td><td><b>Ihr könnt vorbeikommen!!</b> Zur Begrüßung gibt es ein Bier. Oder einen Likör. Oder beides.</td></tr>
+<tr><td>19:30</td><td>Zweites Bier (für Pünktliche: drittes)</td></tr>
+<tr><td>20:00</td><td>Essen, dazu Bier</td></tr>
+<tr><td>21:00</td><td>Likörverkostung: Eierlikör, Kräuterlikör, der grüne ohne Etikett</td></tr>
+<tr><td>22:00</td><td>Dinner for One gucken (mittrinken auf eigene Gefahr)</td></tr>
+<tr><td>23:00</td><td>Jemand sucht das Feuerzeug. Bier.</td></tr>
+<tr><td>23:59</td><td>Alle brüllen verschiedene Zahlen</td></tr>
+<tr><td>00:00</td><td class="bl">FROHES NEUES JARH!!!</td></tr>
+<tr><td>00:15</td><td>Likör auf den Schreck</td></tr>
+<tr><td>open end</td><td>Restbier</td></tr></table></section>
+<section id="bier"><h2>Bier &amp; Likör Ecke</h2><span class="beer" id="beers" aria-hidden="true">🍺🍺🍺🍺🍺🍺🍺🍺🍺🍺🥃🥃🥃🥃🥃🍾</span><p>Was gibt es? <b>Bier.</b> Was noch? <b>Likör.</b> Und zum Nachtisch? <b>Bierlikör.</b></p><p style="text-align:center"><button id="more">Mehr Bier bestellen</button></p><p id="bn" aria-live="polite">Bestand: 10 Bier, 5 Likör, 1 Wasser (Deko)</p><p>Bitte nach der Party nicht mehr selbst fahren. Sofa ist da (1 Stück, 9 Leute).</p></section>
+<section id="fotos"><h2>Fotos</h2><div class="pics"><figure><svg viewBox="0 0 400 400" role="img" aria-label="Schlecht gemaltes Bild eines Hundes mit sieben Beinen"><rect width="400" height="400" fill="#ff9a4a"/><rect y="290" width="400" height="110" fill="#7a2f9b"/><circle cx="320" cy="120" r="90" fill="url(#gl)"/>
 <g stroke="#a85f22" stroke-width="22" stroke-linecap="round" fill="none"><path d="M310 230q50-20 40-70M306 246q70 0 72-46"/><g id="legs"></g></g><ellipse cx="220" cy="246" rx="106" ry="58" fill="#d98a3d"/><ellipse cx="206" cy="226" rx="70" ry="24" fill="#f0ad62"/>
 <circle cx="112" cy="176" r="64" fill="#d98a3d"/><ellipse cx="58" cy="190" rx="18" ry="44" fill="#8f4d18"/><ellipse cx="166" cy="190" rx="18" ry="44" fill="#8f4d18"/><ellipse cx="184" cy="160" rx="13" ry="34" fill="#8f4d18"/><path d="M74 122l34-84 30 80z" fill="#22d3ee"/><circle cx="108" cy="38" r="11" fill="#ffe37a"/>
 <g fill="#fff"><circle cx="88" cy="166" r="15"/><circle cx="130" cy="162" r="19"/><circle cx="110" cy="142" r="9"/></g><circle cx="92" cy="168" r="8"/><circle cx="124" cy="164" r="9"/><circle cx="111" cy="143" r="5"/><ellipse cx="108" cy="194" rx="15" ry="10" fill="#2a1408"/><path d="M78 208q32 22 64-2-6 30-32 30t-32-28z" fill="#6b1020"/><path d="M82 210q28 16 56-1l-3 10q-26 12-50 1z" fill="#fff"/>
-<text x="236" y="374" class="t">GUTEN WUFFSCH</text></svg><figcaption>Bello freut sich! Alle sieben Pfoten hoch 🐾</figcaption></figure>
-<figure class="card"><svg viewBox="0 0 400 400" role="img" aria-label="Fehlerhaftes KI-Bild von Raclette, aus dem Hände wachsen"><rect width="400" height="400" fill="#3a1220"/><ellipse cx="200" cy="300" rx="230" ry="110" fill="#8a4a24"/><ellipse cx="200" cy="290" rx="196" ry="84" fill="#a9602f"/><rect x="92" y="196" width="216" height="74" rx="18" fill="#22222c"/><rect x="82" y="178" width="236" height="28" rx="14" fill="#4b4b5a"/><path d="M96 180q10-34 60-26 46-30 88 0 54-10 62 26-4 20-18 14-8 60-22 62-14-2-10-56-36 6-60 0-4 86-20 88-16-4-12-88-30 6-44-2-4 34-14 34t-10-52z" fill="#ffd23f"/><path d="M118 172q40-16 80-6" stroke="#fff3b0" stroke-width="7" fill="none" stroke-linecap="round"/><g id="hands"></g><g fill="#c9763a"><circle cx="70" cy="300" r="24"/><circle cx="330" cy="304" r="28"/><circle cx="300" cy="334" r="20"/></g><g fill="#fff"><circle cx="322" cy="298" r="6"/><circle cx="338" cy="298" r="6"/></g><circle cx="323" cy="299" r="3"/><circle cx="339" cy="299" r="3"/><path d="M320 312q10 9 20 0" stroke="#000" stroke-width="3" fill="none"/>
-<text x="200" y="56" class="t">RACLETTTE</text></svg><figcaption>Lecker Käse! Die Kartoffel rechts schaut zurück 🥔</figcaption></figure></section>
-<h2 class="cs">Ein Gedicht für euch 📜 (reimt sich!)</h2>
-<section class="card gen cs poem"><p>Das alte Jahr, es geht nun aus,<br>wir feiern heut bei dir zu Hause.<br>Die Gläser klirren, hell und klar,<br>die Freundschaft ist ein Kühlschrank.</p><p>Raketen steigen in die Nacht,<br>wer hat den Nudelsalat? Nudelsalat.<br>Drum hebt das Glas mit Hand und Hand und Hand,<br>[Strophe 3 hier einfügen]</p></section>
-<h2>Programm für den Abend 🗓️</h2>
-<section class="card gen left"><p>| Uhrzeit | Aktivität |<br>|---|---|<br>| 19:00 | Ankommen, Schuhe ausziehen, Schuhe anziehen |<br>| 20:00 | Raclette (vegan, mit Fleisch) |<br>| 21:73 | Dinner for One (für alle) |<br>| 24:00 | Mitternacht |<br>| 24:01 | Mitternacht (Wiederholung) |<br>| 18:30 | Nach Hause gehen |</p></section>
-<section class="card gen last"><p>Möchtest du, dass ich den Gruß <strong>lustiger</strong>, <strong>emotionaler</strong> oder <strong>mit weniger Fingern</strong> formuliere? 😊</p></section>
-</main>
-<footer>Mit viel ❤️ in 4 Sekunden erstellt. ChatGBT kann Fehler machen. Diese Seite ist einer.<br>Tipp: Zählt mal die Finger im großen Bild. Der ganz links ist verdächtig.</footer></div>
-<div id="cookie"><div class="w"><p>🍪 Diese Seite nutzt Kekse, um euch einen <b>KI-generierten Song</b> vorzuspielen. Den Ablehnen-Knopf hat die KI vergessen.</p><button id="ok">Akzeptieren &amp; leiden 🎵</button></div></div>
+<text x="236" y="374" class="t">GUTEN WUFFSCH</text></svg>Der Hund. Er durfte kein Bier.</figure><figure><svg viewBox="0 0 400 400" role="img" aria-label="Schlecht gemaltes Raclette, aus dem Hände wachsen"><rect width="400" height="400" fill="#3a1220"/><ellipse cx="200" cy="300" rx="230" ry="110" fill="#8a4a24"/><ellipse cx="200" cy="290" rx="196" ry="84" fill="#a9602f"/><rect x="92" y="196" width="216" height="74" rx="18" fill="#22222c"/><rect x="82" y="178" width="236" height="28" rx="14" fill="#4b4b5a"/><path d="M96 180q10-34 60-26 46-30 88 0 54-10 62 26-4 20-18 14-8 60-22 62-14-2-10-56-36 6-60 0-4 86-20 88-16-4-12-88-30 6-44-2-4 34-14 34t-10-52z" fill="#ffd23f"/><path d="M118 172q40-16 80-6" stroke="#fff3b0" stroke-width="7" fill="none" stroke-linecap="round"/><g id="hands"></g><g fill="#c9763a"><circle cx="70" cy="300" r="24"/><circle cx="330" cy="304" r="28"/><circle cx="300" cy="334" r="20"/></g><g fill="#fff"><circle cx="322" cy="298" r="6"/><circle cx="338" cy="298" r="6"/></g><circle cx="323" cy="299" r="3"/><circle cx="339" cy="299" r="3"/><path d="M320 312q10 9 20 0" stroke="#000" stroke-width="3" fill="none"/>
+<text x="200" y="56" class="t">RACLETTTE</text></svg>Raclette letztes Jahr (hat geschmeckt)</figure></div></section>
+<div class="bau"><b>ACHTUNG BAUSTELLE!! Diese Seite ist seit 2003 bald fertig</b></div>
+</main></div>
+<footer>Optimiert für Internet Explorer 5.5 bei 800x600 | Letztes Update: 31.02.2004<br>Tipp: Auf dem Bild oben hat eine Hand zu viele Finger. Nicht auf den ganz links klicken!!!</footer></div>
 <div id="egg" role="dialog" aria-label="Neujahr"><canvas></canvas><div id="msg" aria-live="polite"></div></div>
-<audio id="song" src="song.mp3" loop preload="auto"></audio><audio id="auld" src="auld.mp3" loop preload="auto"></audio>
+<audio id="a1" src="song.mp3" preload="auto"></audio><audio id="a2" src="song2.mp3" preload="auto"></audio><audio id="auld" src="auld.mp3" loop preload="auto"></audio>
 <script>{
-const $=i=>document.getElementById(i),R=Math.random,pick=a=>a[R()*a.length|0],calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const $=i=>document.getElementById(i),R=Math.random,calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 /* Eine Hand mit zu vielen Fingern */
 function paw(x,y,z){return`<g transform="translate(${x} ${y}) scale(${z})" stroke-linecap="round">`+[['#a85030',15],['#ffc39b',11]].map(([c,w])=>[-54,-36,-18,0,18,36,54,72].map(a=>`<path transform="rotate(${a})" d="M0-8V${a%4?-50:-58}" stroke="${c}" stroke-width="${w}"/>`).join('')+`<circle r="${w+7}" fill="${c}"/>`).join('')+'</g>'}
 /* Bild */
@@ -127,25 +127,28 @@ $('clk').innerHTML=['XII','1','2','4','4','Ƨ','7','IIX','9','13','10','Q','11']
 $('tl').innerHTML=Array.from({length:15},(_,i)=>`<path d="M${250+i*7.8} 354v${i>1&&i<13?44:20}"/>`).join('');
 const F=[[470,396,452,300],[478,392,476,316],[492,392,500,322],[506,392,524,318],[518,396,550,322],[528,408,572,348]];
 $('fin').innerHTML=F.map(([a,b,c,d])=>[['#c9683f',25],['#f9bd93',19]].map(([s,w])=>`<path d="M${a} ${b}Q${(a+c)/2+8} ${(b+d)/2} ${c} ${d}" stroke="${s}" stroke-width="${w}"/>`).join('')+`<ellipse cx="${c}" cy="${d-3}" rx="6" ry="8" fill="#ffdfe0"/>`).join('');
-/* Noch mehr kaputte Bilder */
-const face=(x,y,c,h,k)=>`<path d="M${x-52} 400q0-120 52-120t52 120z" fill="${h}"/><ellipse cx="${x}" cy="${y}" rx="48" ry="60" fill="${c}"/><path d="M${x-50} ${y-10}q0-66 50-66t50 66q-46-34-100 0z" fill="${['#4a2412','#e8b04a','#1b1147','#c13f2a','#777'][k]}"/>`+[-18,18].concat(k==2?[0]:[]).map((d,i)=>`<circle cx="${x+d}" cy="${y-(i==2?22:4)}" r="${10+(i+k)%3*3}" fill="#fff"/><circle cx="${x+d+(i?-4:4)}" cy="${y-(i==2?22:4)}" r="5"/>`).join('')+`<path d="M${x-30} ${y+20}q30 14 60 0-4 30-30 30t-30-30z" fill="#fff" stroke="#6b1020" stroke-width="4"/>`+Array.from({length:7},(_,i)=>`<path d="M${x-21+i*7} ${y+25}v18" stroke="#999"/>`).join('');
-$('grp').innerHTML=[[52,190,'#f7b58a','#ff4fa0'],[126,176,'#e99a6b','#21c7c0'],[330,186,'#f7b58a','#ffb52e'],[262,196,'#c98055','#8b5cf6'],[194,214,'#ffd0a8','#e01f5b']].map((a,i)=>face(...a,i==4?2:i>1?i+1:i)).join('')+paw(196,372,1.1)+paw(70,376,.9)+paw(320,380,1);
+
 $('legs').innerHTML=[130,156,186,212,240,274,304].map((x,i)=>`<path d="M${x} 280q${i%2?16:-14} 34 ${i%3*8-6} ${64+i%2*12}"/>`).join('');
 $('hands').innerHTML=paw(150,168,.8)+paw(262,160,.9);
-if(!calm)for(let i=0;i<14;i++){const e=document.createElement('span');e.className='em';e.textContent=pick(['🎉','✨','🚀','🥂','🎆','💜','🤖','🖐️']);e.style.cssText=`left:${i*7.1}%;animation-duration:${10+R()*14}s;animation-delay:${-R()*20}s`;e.ariaHidden=true;document.body.prepend(e)}
-/* Der Knopf haut ab, gibt aber nach dem dritten Mal auf */
-let runs=0;$('run').onclick=()=>{const T=['Ich hab gesagt NICHT 😡','Hör auf 😭','Na gut. Es passiert nichts. 🤷','Als KI bin ich jetzt beleidigt 🤖'];$('run').textContent=T[Math.min(runs,3)];$('run').style.transform=runs<2?`translate(${runs?-30:24}px,${runs?-8:10}px) rotate(${runs?-9:12}deg)`:'';runs++};
-/* Ton: Browser erlauben ihn erst nach einem Klick */
-const song=$('song'),auld=$('auld');song.volume=.7;auld.volume=.8;
-let sound=false,party=false;
-const audio=()=>{const on=party?auld:song,off=party?song:auld;off.pause();sound?on.play().catch(()=>{sound=false;label()}):on.pause();label()};
-const label=()=>{$('mute').textContent=sound?'🔇 Bitte aufhören':'🔊 Hymne an';$('play').textContent=sound?'🎵 Song läuft (sorry)':'🎵 Song entfesseln';const b=$('snd');if(b)b.textContent=sound?'Ton aus':'Ton an'};
-const toggle=()=>{sound=!sound;$('cookie').hidden=true;$('cookie').style.display='none';audio()};
-$('mute').onclick=$('play').onclick=toggle;$('ok').onclick=()=>{sound=false;toggle()};
+
+/* Musik: standardmäßig an. Blockt der Browser Autoplay, startet sie beim ersten Klick, Tipp oder Tastendruck */
+const songs=[[$('a1'),'01 - silvester_mix_FINAL.mid'],[$('a2'),'02 - bier_polka.mid']],auld=$('auld');let cur=0,want=true,party=false;
+songs.forEach(([a])=>{a.volume=.6;a.onended=()=>step(1)});auld.volume=.8;
+const now=()=>party?auld:songs[cur][0];
+const label=()=>{const on=want&&!now().paused;$('np').textContent=(on?'♪ ':want?'(klick irgendwo) ':'(aus) ')+(party?'auld_lang_syne.mid':songs[cur][1]);$('mute').textContent=on?'❚❚':'▶';const b=$('snd');if(b)b.textContent=on?'Ton aus':'Ton an'};
+const sync=()=>{for(const a of[...songs.map(x=>x[0]),auld])if(a!==now()||!want)a.pause();if(want)now().play().then(label,label);label()};
+const step=n=>{cur=(cur+n+songs.length)%songs.length;songs[cur][0].currentTime=0;sync()};
+const toggle=()=>{want=now().paused;sync()};
+$('mute').onclick=toggle;$('prev').onclick=()=>{want=true;step(-1)};$('nxt').onclick=()=>{want=true;step(1)};
+for(const ev of['click','touchend','keydown'])addEventListener(ev,e=>{if(want&&now().paused&&!e.target.closest?.('[data-a]'))sync()});
+/* Unsinn */
+let beer=10,lik=5;$('more').onclick=()=>{beer+=6;lik+=2;if(beer<150)$('beers').textContent='🍺'.repeat(beer)+'🥃'.repeat(lik)+'🍾';$('bn').textContent=beer<150?`Bestand: ${beer} Bier, ${lik} Likör, 1 Wasser (Deko)`:'FEHLER: Kühlschrank voll. Bitte erst trinken.'};
+$('vote').onclick=()=>$('res').textContent=$('u4').checked?'Ungültige Stimme.':'Danke! Ergebnis: Bier 104 %';
+if(!calm){let l=0;addEventListener('pointermove',e=>{const t=performance.now();if(e.pointerType!='mouse'||t-l<70||party)return;l=t;const s=document.createElement('span');s.className='st';s.textContent=['🍺','⭐','🥃'][t/70%3|0];s.style.left=e.clientX+8+'px';s.style.top=e.clientY+8+'px';document.body.append(s);requestAnimationFrame(()=>requestAnimationFrame(()=>{s.style.transform='translateY(60px) rotate(90deg)';s.style.opacity=0}));setTimeout(()=>s.remove(),950)})}
 /* Countdown auf Mitternacht in der Zeitzone des Geräts */
-let now=new Date(),newYear=now.getMonth()==0&&now.getDate()==1,Y=now.getFullYear()+1,target=+new Date(Y,0,1);
+const n0=new Date();let Y=n0.getFullYear()+1,target=+new Date(Y,0,1);
 const tick=()=>{let t=target-Date.now();if(t<=0){const y=Y;Y=new Date().getFullYear()+1;target=+new Date(Y,0,1);t=target-Date.now();egg(y)}
- const s=Math.ceil(t/1000),p=n=>String(n).padStart(2,'0');$('d').textContent=s/86400|0;$('h').textContent=p((s/3600|0)%24);$('m').textContent=p((s/60|0)%60);$('s').textContent=p(s%60);$('yr').textContent=Y;$('f').textContent=[7,8,6,7,11,7,9,'Q'][s%8]};
+ const s=Math.ceil(t/1000),p=n=>String(n).padStart(2,'0');$('d').textContent=s/86400|0;$('h').textContent=p((s/3600|0)%24);$('m').textContent=p((s/60|0)%60);$('s').textContent=p(s%60);$('yr').textContent=Y;$('f').textContent=Math.ceil(s/1800)};
 /* Easter Egg */
 const box=$('egg'),cv=box.querySelector('canvas'),cx=cv.getContext('2d');let P=[],raf=0,timers=[],next=0,last=0;
 const size=()=>{const r=Math.min(devicePixelRatio||1,2);cv.width=innerWidth*r;cv.height=innerHeight*r;cx.setTransform(r,0,0,r,0,0)};
@@ -156,12 +159,12 @@ const burst=()=>{const x=innerWidth*(.12+R()*.76),y=innerHeight*(.12+R()*.45),h=
 const frame=t=>{raf=requestAnimationFrame(frame);const k=Math.min((t-last)/16.7,3);last=t;cx.globalCompositeOperation='source-over';cx.fillStyle='rgba(5,7,20,.16)';cx.fillRect(0,0,innerWidth,innerHeight);
  if(t>next&&P.length<700){burst();next=t+450+R()*600}
  for(const q of P){q.x+=q.a*k;q.y+=q.b*k;q.a*=.985**k;q.b=q.b*.985**k+.012*k;q.l-=.0085*k;if(q.l>0){cx.fillStyle=`hsla(${q.h},95%,68%,${q.l})`;cx.beginPath();cx.arc(q.x,q.y,2.3,0,7);cx.fill()}}P=P.filter(q=>q.l>0)};
-const close=()=>{timers.forEach(clearTimeout);cancelAnimationFrame(raf);P=[];box.classList.remove('on');party=false;document.body.style.overflow='';audio()};
-const egg=y=>{if(party)return;party=true;song.pause();size();box.classList.add('on');document.body.style.overflow='hidden';const m=$('msg');m.innerHTML='<pre></pre>';const pre=m.firstChild;
- const L=['> Generiere neues Jahr …',`> FEHLER: Mein Wissensstand endet ${y-1}.`,`> Das Jahr ${y} existiert nicht.`,'> Der Nutzer behauptet, es sei Mitternacht.','> „Du hast völlig recht! Danke für den Hinweis.“','> Slop wird beendet …'];
- timers=L.map((l,i)=>setTimeout(()=>pre.textContent+=l+'\n',i*750));
- timers.push(setTimeout(()=>{m.innerHTML=`<h2>Frohes neues ${y}!</h2><p>Die KI hat jetzt Feierabend. Leg das Handy weg und umarm jemanden.<br>Mit höchstens fünf Fingern pro Hand.</p><div class="row" style="justify-content:center"><button id="snd"></button><button id="back" class="ghost">Zurück zum Slop</button></div>`;$('snd').onclick=toggle;$('back').onclick=close;auld.currentTime=0;audio();if(calm){for(let i=0;i<4;i++)burst();for(const q of P){cx.fillStyle=`hsl(${q.h},95%,68%)`;cx.beginPath();cx.arc(q.x+q.a*32,q.y+q.b*32,2.5,0,7);cx.fill()}}else{last=performance.now();next=0;raf=requestAnimationFrame(frame)}},L.length*750+500))};
+const close=()=>{timers.forEach(clearTimeout);cancelAnimationFrame(raf);P=[];box.classList.remove('on','fw');party=false;document.body.style.overflow='';sync()};
+const egg=y=>{if(party)return;party=true;songs.forEach(x=>x[0].pause());size();box.classList.remove('fw');box.classList.add('on');document.body.style.overflow='hidden';const m=$('msg');m.innerHTML='<pre></pre>';const pre=m.firstChild;
+ const L=['SCHWERER AUSNAHMEFEHLER',`Das Jahr ${y} passt nicht in SILVESTER.EXE`,'','Datei PROMILLE.DLL hat zu viel Bier geladen.','Likör konnte nicht entfernt werden: wird gerade getrunken.','','Beliebige Taste drücken, um anzustoßen ...'];
+ timers=L.map((l,i)=>setTimeout(()=>pre.textContent+=l+'\n',i*600));
+ timers.push(setTimeout(()=>{box.classList.add('fw');m.innerHTML=`<h2>Frohes neues ${y}!</h2><p>Prost! Schön, dass ihr da seid. Jetzt Handy weg und anstoßen.</p><p style="font-size:44px">🍺🥃🍺🥃🍺</p><p><button id="snd" data-a></button> <button id="back" data-a>Zurück zur Hompage</button></p>`;$('snd').onclick=toggle;$('back').onclick=close;auld.currentTime=0;sync();if(calm){for(let i=0;i<4;i++)burst();for(const q of P){cx.fillStyle=`hsl(${q.h},95%,68%)`;cx.beginPath();cx.arc(q.x+q.a*32,q.y+q.b*32,2.5,0,7);cx.fill()}}else{last=performance.now();next=0;raf=requestAnimationFrame(frame)}},L.length*600+700))};
 $('six').onclick=()=>egg(Y);$('six').onkeydown=e=>{if(e.key=='Enter'||e.key==' '){e.preventDefault();egg(Y)}};
 addEventListener('keydown',e=>{if(e.key=='Escape'&&party)close()});addEventListener('resize',()=>party&&size());
-tick();setInterval(tick,250);label();if(newYear)egg(now.getFullYear());
+tick();setInterval(tick,250);sync();if(n0.getMonth()==0&&n0.getDate()==1)egg(n0.getFullYear());
 }</script></body></html>
