@@ -59,6 +59,8 @@ SEITE=(index.html)
 while IFS= read -r f; do SEITE+=("$f"); done < <(grep -oE 'src="[^"]+\.mp3"' index.html | cut -d'"' -f2 | sort -u)
 for f in "${SEITE[@]}"; do [[ -f "$f" ]] || fehler "Datei fehlt: $f"; done
 cp "${SEITE[@]}" "$P/www/"
+[[ -d fonts ]] || fehler "Ordner fehlt: fonts"
+cp -R fonts "$P/www/"
 chmod -R u=rwX,go=rX "$P"
 
 cat > "$P/conf/default.conf" <<'NGINX'
