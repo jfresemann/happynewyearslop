@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="de"><head><meta charset="utf-8">
-<title>Silvester Homepage</title>
-<meta name="claude:search" content="A deliberately terrible early-2000s style German homepage for a New Year's Eve party with friends. It counts down to midnight, plays cheesy MIDI-like songs, says guests can come from 19:00, has a silly beer slot machine and a firework game with rockets, firecrackers and an angry neighbour, both with sound effects, and shows badly drawn pictures. At midnight a hidden easter egg starts with a crash screen and fireworks. Also: GeoCities style Silvester countdown.">
+<title>Silvester Einladung</title>
+<meta name="claude:search" content="A deliberately terrible early-2000s style German homepage that invites friends to a New Year's Eve party. An invitation window pops up with the start time, 19:00 on 31 December. The page counts down to midnight, plays cheesy MIDI-like songs, says guests can come from 19:00, has a silly beer slot machine and a firework game with rockets, firecrackers and an angry neighbour, both with sound effects, and shows badly drawn pictures. At midnight a hidden easter egg starts with a crash screen and fireworks. Also: GeoCities style Silvester countdown.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Comic+Neue:wght@400;700&family=Lobster&display=swap">
 <style>
@@ -52,6 +52,11 @@ button:focus-visible,a:focus-visible{outline:3px dashed #f00}
 .bau{background:repeating-linear-gradient(45deg,#000 0 18px,#fd0 18px 36px);padding:12px;text-align:center}.bau b{display:inline-block;background:#fff;padding:5px 12px}
 .cnt{font:700 22px "Courier New",monospace;background:#000;color:#0f0;padding:3px 8px;letter-spacing:4px}
 #six{cursor:pointer}
+#inv{width:min(520px,calc(100% - 24px));max-height:calc(100% - 20px);overflow:auto;padding:3px;border:4px outset #fff;background:#c0c0c0;color:#000;box-shadow:10px 10px 0 #0009}#inv::backdrop{background:#000050b8}
+#inv[open]{animation:plopp .45s cubic-bezier(.3,1.7,.5,1)}@keyframes plopp{from{transform:scale(.1) rotate(-14deg)}}
+.bar{display:flex;justify-content:space-between;align-items:center;background:linear-gradient(90deg,#000080,#1084d0);color:#fff;font:700 15px Tahoma,Arial,sans-serif;padding:3px 3px 3px 9px}.bar button{min-height:44px;min-width:44px;padding:0}
+.in{text-align:center;padding:14px 10px 8px;background:#ff6;border:3px inset #fff;margin-top:3px}.in p{margin:0 0 6px}.in h2{font:900 clamp(26px,7vw,40px)/1.05 Impact,"Arial Black",sans-serif;color:#e00;text-shadow:2px 2px 0 #0ff}
+.in .day{font-size:23px;font-weight:700;color:#00c}.in .los{font-weight:700}.in .uhr{font:700 clamp(74px,22vw,124px)/1 "Courier New",monospace;color:#f00;background:#000;border:6px inset #ccc;text-shadow:0 0 12px #f00;padding:4px 0}.in .cnt2{font-weight:700;color:#080}.in .btns{min-height:50px;margin:10px 0}#yes{background:#0d0;font-size:19px}#no{transition:transform .2s}.in .sm{font-size:14px;min-height:42px}
 .st{position:fixed;pointer-events:none;z-index:9;font-size:20px;transition:transform .9s,opacity .9s}
 #egg{position:fixed;inset:0;z-index:20;background:#0000a8;color:#fff;display:none;place-items:center;text-align:center;overflow:auto}
 #egg.on{display:grid}#egg canvas{position:fixed;inset:0;width:100%;height:100%;display:none}#egg.fw{background:#050714}#egg.fw canvas{display:block}
@@ -60,7 +65,7 @@ button:focus-visible,a:focus-visible{outline:3px dashed #f00}
 #msg h2{font:400 clamp(46px,11vw,104px)/1.05 Lobster,Georgia,serif;margin:0 0 14px;color:#fff;text-decoration:none;text-shadow:0 2px 14px #000}
 #msg p{font-size:19px;margin:0 0 20px;text-shadow:0 2px 8px #000}
 @media(max-width:700px){#cols{grid-template-columns:minmax(0,1fr)}#page{margin:0;border-width:4px}aside{display:contents}aside>div{order:2;margin:0}#player{order:0}main{order:1}.cd span{font-size:13px}}
-@media(prefers-reduced-motion:reduce){.mq span,.bl{animation:none}}
+@media(prefers-reduced-motion:reduce){.mq span,.bl,#inv[open]{animation:none}}
 </style></head><body>
 <div id="page">
 <header><h1>SILVESTER HOMEPAGE!!!</h1><p>~*~ HerzLich WiLLkommen auf unserer Hompage ~*~</p></header>
@@ -68,7 +73,7 @@ button:focus-visible,a:focus-visible{outline:3px dashed #f00}
 <div id="cols">
 <aside>
 <div id="player"><output id="np"></output><div><button id="prev" data-a aria-label="Voriger Song">|◀</button><button id="mute" data-a aria-label="Musik an oder aus">❚❚</button><button id="nxt" data-a aria-label="Nächster Song">▶|</button></div></div>
-<div><h3>Menü</h3><a href="#start">» Startseite</a><a href="#spiel">» Bierautomat</a><a href="#boeller">» Böllerbude (NEU)</a><a href="#bier">» Bier &amp; Likör</a><a href="#fotos">» Fotos</a><a href="#fotos">» Fotos (Kopie)</a><s>» Gästebuch (voll)</s></div>
+<div><h3>Menü</h3><a href="#start">» Startseite</a><a href="#start" id="again">» Einladung nochmal zeigen</a><a href="#spiel">» Bierautomat</a><a href="#boeller">» Böllerbude (NEU)</a><a href="#bier">» Bier &amp; Likör</a><a href="#fotos">» Fotos</a><a href="#fotos">» Fotos (Kopie)</a><s>» Gästebuch (voll)</s></div>
 <div><h3>Umfrage</h3><p>Was trinkst du?</p><label><input type="radio" name="u" id="u1" checked> Bier</label><br><label><input type="radio" name="u" id="u2"> Likör</label><br><label><input type="radio" name="u" id="u3"> Bier mit Likör</label><br><label><input type="radio" name="u" id="u4"> Wasser</label><p><button id="vote">Abstimmen</button></p><p id="res" aria-live="polite"></p></div>
 <div style="text-align:center"><h3>Besucher</h3><span class="cnt">0000007</span><p>(5 davon war ich)</p></div>
 </aside>
@@ -129,6 +134,9 @@ button:focus-visible,a:focus-visible{outline:3px dashed #f00}
 <div class="bau"><b>ACHTUNG BAUSTELLE!! Diese Seite ist seit 2003 bald fertig</b></div>
 </main></div>
 </div>
+<dialog id="inv" aria-labelledby="it"><div class="bar"><span>einladung.exe</span><button id="ix" aria-label="Einladung schließen">X</button></div>
+<div class="in"><h2 id="it">DU BIST EINGELADEN!!!</h2><p class="beer" aria-hidden="true">🍺🥃🎆🥃🍺</p><p>zur großen Silvesterfeier am</p><p class="day" id="iday">31.12.2026</p><p class="los">Los geht's um</p><p class="uhr">19:00</p><p class="cnt2" id="icd"></p><p>Mitbringen: Durst und gute Laune. Bier und Likör sind da.</p>
+<div class="btns"><button id="yes" autofocus>JA, ICH KOMME!!!</button><button id="no">Nein</button></div><p class="sm" id="im" aria-live="polite">Bitte sag auch noch persönlich Bescheid, der Knopf kann nix.</p></div></dialog>
 <div id="egg" role="dialog" aria-label="Neujahr"><canvas></canvas><div id="msg" aria-live="polite"></div></div>
 <audio id="a1" src="song.mp3" preload="auto"></audio><audio id="a2" src="song2.mp3" preload="metadata"></audio><audio id="a3" src="song3.mp3" preload="metadata"></audio><audio id="a4" src="song4.mp3" preload="metadata"></audio><audio id="a5" src="song5.mp3" preload="metadata"></audio><audio id="a6" src="song6.mp3" preload="metadata"></audio><audio id="a7" src="song7.mp3" preload="metadata"></audio><audio id="a8" src="song8.mp3" preload="metadata"></audio><audio id="auld" src="auld.mp3" loop preload="auto"></audio>
 <script>{
@@ -258,7 +266,14 @@ const seen=new IntersectionObserver(e=>vis=e[e.length-1].isIntersecting);seen.ob
 /* Countdown auf Mitternacht in der Zeitzone des Geräts */
 const n0=new Date();let Y=n0.getFullYear()+1,target=+new Date(Y,0,1);
 const tick=()=>{let t=target-Date.now();if(t<=0){const y=Y;Y=new Date().getFullYear()+1;target=+new Date(Y,0,1);t=target-Date.now();egg(y)}
- const s=Math.ceil(t/1000),p=n=>String(n).padStart(2,'0');$('d').textContent=s/86400|0;$('h').textContent=p((s/3600|0)%24);$('m').textContent=p((s/60|0)%60);$('s').textContent=p(s%60);$('yr').textContent=Y;$('f').textContent=Math.ceil(s/1800)};
+ const s=Math.ceil(t/1000),p=n=>String(n).padStart(2,'0');$('d').textContent=s/86400|0;$('h').textContent=p((s/3600|0)%24);$('m').textContent=p((s/60|0)%60);$('s').textContent=p(s%60);$('yr').textContent=Y;$('f').textContent=Math.ceil(s/1800);
+ const los=new Date(Y-1,11,31,19)-Date.now(),q=Math.ceil(los/60000);$('icd').textContent=los<=0?'LÄUFT SCHON!!! KOMM VORBEI!!!':q<60?`Noch ${q} Minutten!!!`:q<2880?`Noch ${q/60|0} Stunden und ${q%60} Minutten!`:`Noch ${Math.floor(q/1440)} Tage!`;
+ $('iday').textContent=new Date(Y-1,11,31).toLocaleDateString('de-DE',{weekday:'long',day:'numeric',month:'long',year:'numeric'})};
+/* Einladung */
+const inv=$('inv');let nope=0;const invite=()=>{nope=0;$('no').textContent='Nein';$('no').style.transform='';if(!inv.open)inv.showModal()};
+$('yes').onclick=()=>{inv.close();confetti()};$('ix').onclick=()=>inv.close();$('again').onclick=e=>{e.preventDefault();invite()};
+$('no').onclick=()=>{if(++nope>3)return inv.close();$('no').textContent=['Neiin','Wirklich nicht?','Na gut, ja'][nope-1];$('no').style.transform=nope<3?`translate(${nope==1?-26:18}px,${nope==1?10:-6}px) rotate(${nope==1?-9:12}deg)`:'';$('im').textContent=['Falscher Knopf, probier den grünen.','Es gibt Bier. UND Likör.','Geht doch.'][nope-1]};
+const confetti=()=>{if(calm)return;for(let i=0;i<26;i++){const e=document.createElement('span');e.className='st';e.textContent=['🍺','🎉','🥃','🎆'][i%4];e.style.cssText=`left:${R()*94}%;top:-40px;font-size:30px;transition:transform ${1.4+R()*1.6}s ease-in`;document.body.append(e);requestAnimationFrame(()=>requestAnimationFrame(()=>e.style.transform=`translateY(${innerHeight+90}px) rotate(${R()*700-350}deg)`));setTimeout(()=>e.remove(),3200)}};
 /* Easter Egg */
 const box=$('egg'),cv=box.querySelector('canvas'),cx=cv.getContext('2d');let P=[],raf=0,timers=[],next=0,last=0;
 const size=()=>{const r=Math.min(devicePixelRatio||1,2);cv.width=innerWidth*r;cv.height=innerHeight*r;cx.setTransform(r,0,0,r,0,0)};
@@ -270,11 +285,11 @@ const frame=t=>{raf=requestAnimationFrame(frame);const k=Math.min((t-last)/16.7,
  if(t>next&&P.length<700){burst();next=t+450+R()*600}
  for(const q of P){q.x+=q.a*k;q.y+=q.b*k;q.a*=.985**k;q.b=q.b*.985**k+.012*k;q.l-=.0085*k;if(q.l>0){cx.fillStyle=`hsla(${q.h},95%,68%,${q.l})`;cx.beginPath();cx.arc(q.x,q.y,2.3,0,7);cx.fill()}}P=P.filter(q=>q.l>0)};
 const close=()=>{timers.forEach(clearTimeout);cancelAnimationFrame(raf);P=[];box.classList.remove('on','fw');party=false;document.body.style.overflow='';sync()};
-const egg=y=>{if(party)return;party=true;songs.forEach(x=>x[0].pause());size();box.classList.remove('fw');box.classList.add('on');document.body.style.overflow='hidden';const m=$('msg');m.innerHTML='<pre></pre>';const pre=m.firstChild;
+const egg=y=>{if(party)return;party=true;inv.close();songs.forEach(x=>x[0].pause());size();box.classList.remove('fw');box.classList.add('on');document.body.style.overflow='hidden';const m=$('msg');m.innerHTML='<pre></pre>';const pre=m.firstChild;
  const L=['SCHWERER AUSNAHMEFEHLER',`Das Jahr ${y} passt nicht in SILVESTER.EXE`,'','Datei PROMILLE.DLL hat zu viel Bier geladen.','Likör konnte nicht entfernt werden: wird gerade getrunken.','','Beliebige Taste drücken, um anzustoßen ...'];
  timers=L.map((l,i)=>setTimeout(()=>pre.textContent+=l+'\n',i*600));
  timers.push(setTimeout(()=>{box.classList.add('fw');m.innerHTML=`<h2>Frohes neues ${y}!</h2><p>Prost! Schön, dass ihr da seid. Jetzt Handy weg und anstoßen.</p><p style="font-size:44px">🍺🥃🍺🥃🍺</p><p><button id="snd" data-a></button> <button id="back" data-a>Zurück zur Hompage</button></p>`;$('snd').onclick=toggle;$('back').onclick=close;auld.currentTime=0;sync();if(calm){for(let i=0;i<4;i++)burst();for(const q of P){cx.fillStyle=`hsl(${q.h},95%,68%)`;cx.beginPath();cx.arc(q.x+q.a*32,q.y+q.b*32,2.5,0,7);cx.fill()}}else{last=performance.now();next=0;raf=requestAnimationFrame(frame)}},L.length*600+700))};
 $('six').onclick=()=>egg(Y);$('six').onkeydown=e=>{if(e.key=='Enter'||e.key==' '){e.preventDefault();egg(Y)}};
 addEventListener('keydown',e=>{if(e.key=='Escape'&&party)close()});addEventListener('resize',()=>party&&size());
-tick();setInterval(tick,250);sync();if(n0.getMonth()==0&&n0.getDate()==1)egg(n0.getFullYear());
+tick();setInterval(tick,250);sync();if(n0.getMonth()==0&&n0.getDate()==1)egg(n0.getFullYear());else invite();
 }</script></body></html>
