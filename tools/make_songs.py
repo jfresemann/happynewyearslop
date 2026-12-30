@@ -270,9 +270,52 @@ def fahrstuhl():
         for k in (0, 1.5, 3): mx.add(clap()[:900], (b * 4 + k) * spb, .3)
     write(mx, "song6.mp3")
 
+def elise():
+    """Fuer Elise (Beethoven, gemeinfrei) am Autoscooter: 3 Sechzehntel pro Schlag"""
+    beat = 60 / 142; u = beat / 3; mx = Mix(74 * beat); K, C, H = kick(), clap(), hat()
+    h = [(76,1),(75,1),(76,1),(71,1),(74,1),(72,1), (69,3),(60,1),(64,1),(69,1)]
+    A = h + [(71,3),(64,1),(68,1),(71,1), (72,3),(64,1),(76,1),(75,1)] + h + [(71,3),(64,1),(72,1),(71,1), (69,4),(76,1),(75,1)]
+    assert notes_len(A) == [48]
+    for i, tr in enumerate((0, 0, 3, 3)):
+        at = 8 * 3 + i * 48
+        lead(mx, [(at, [("x", A)])], u * 2, tr, .42)
+        if i % 2: lead(mx, [(at, [("x", A)])], u * 2, tr + 12, .13)
+    lead(mx, [(22, [("x", [(76,1),(75,1)])])], u * 2, 0, .42)
+    ch = [(45,MIN)]*4 + [c for t in (0,0,3,3) for c in [(45+t,MIN),(45+t,MIN),(40+t,MAJ),(45+t,MIN),(45+t,MIN),(45+t,MIN),(40+t,MAJ),(45+t,MIN)]] + [(48,MIN)]
+    for b, (r, q) in enumerate(ch):
+        for k in range(2):
+            at = (b * 2 + k) * beat
+            mx.add(np.tanh(K * 2), at, .75)
+            if k: mx.add(C, at, .45)
+            mx.add(H, at + 2 * u, .6)
+            for e in (1, 2): mx.add(np.tanh(2 * lp(saw(r - 12 + 12 * (e == 2), u * .9), 900)), at + e * u, .3)
+            for i in q: mx.add(lp(saw(r + 24 + i, u * .8, (-.1, .1)), 4000), at + 2 * u, .09)
+    for o in (0, .16, .32): mx.add(airhorn(.13 if o < .3 else .6), 40 * beat + o, .18)
+    write(mx, "song7.mp3")
+
+def donau():
+    """An der schoenen blauen Donau (J. Strauss, 1866, gemeinfrei) nach dem achten Likoer"""
+    q = 60 / 172; mx = Mix(100 * q); K, C, H = kick(), clap(), hat()
+    P = lambda a, b, c, d, hi, lo, nx: [(a,1),(b,1),(c,1), (d,2),(hi,1), (hi,2),(lo,1), (lo,2),(nx,1)]
+    M = [(60,1)] + P(60,64,67,67,79,76,60) + P(60,64,67,67,79,77,59) + P(59,62,69,69,81,77,59) + P(59,62,69,69,81,76,60) \
+        + P(60,64,67,72,84,79,60) + P(60,64,67,72,84,81,62) \
+        + [(62,1),(65,1),(69,1), (69,4),(66,1),(67,1), (76,4),(72,1),(64,1), (64,2),(62,1), (69,2),(67,1), (60,3)]
+    lead(mx, [(2, [("x", M)])], q * 2, 0, .45)
+    ch = [48]*4 + [48,48,43,43] + [43]*4 + [43,43,48,48] + [48]*4 + [48,48,41,41] + [41,41,41,48] + [48,43,43,48]
+    for b, r in enumerate(ch):
+        at = (3 + b * 3) * q
+        mx.add(lp(saw(r - 12 + 7 * (b % 2), q * .9), 420), at, .9); mx.add(K, at, .5)
+        for k in (1, 2):
+            for i in MAJ: mx.add(lp(saw(r + 12 + i, q * .4, (-.15, .16)), 2300), at + k * q, .17)
+            mx.add(C, at + k * q, .12)
+    n = len(mx.b); t = np.arange(n) / SR                    # schwankendes Tempo samt Tonhoehe
+    mx.b = np.interp(t + .055 * np.sin(2 * np.pi * .43 * t) + .03 * np.sin(2 * np.pi * 1.1 * t), t, mx.b)
+    burp = np.concatenate([saw(38 - i % 3, .05) for i in range(9)]); mx.add(lp(burp, 700), 98 * q, 1.2)
+    write(mx, "song8.mp3")
+
 if __name__ == "__main__":
     from multiprocessing import Process
-    todo = [slop, polka, schlager, techno, jingle, fahrstuhl, auld]
+    todo = [slop, polka, schlager, techno, jingle, fahrstuhl, elise, donau, auld]
     if sys.argv[1:]: todo = [f for f in todo if f.__name__ in sys.argv[1:]]   # z.B. python3 make_songs.py techno
     ps = [Process(target=f) for f in todo]
     [p.start() for p in ps]; [p.join() for p in ps]

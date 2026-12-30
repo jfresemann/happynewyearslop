@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="de"><head><meta charset="utf-8">
 <title>Silvester Homepage</title>
-<meta name="claude:search" content="A deliberately terrible early-2000s style German homepage for a New Year's Eve party with friends. It counts down to midnight, plays cheesy MIDI-like songs, says guests can come from 19:00, has a silly beer slot machine game with sound effects and play-money bottle caps, and shows badly drawn pictures. At midnight a hidden easter egg starts with a crash screen and fireworks. Also: GeoCities style Silvester countdown.">
+<meta name="claude:search" content="A deliberately terrible early-2000s style German homepage for a New Year's Eve party with friends. It counts down to midnight, plays cheesy MIDI-like songs, says guests can come from 19:00, has a silly beer slot machine and a firework game with rockets, firecrackers and an angry neighbour, both with sound effects, and shows badly drawn pictures. At midnight a hidden easter egg starts with a crash screen and fireworks. Also: GeoCities style Silvester countdown.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Comic+Neue:wght@400;700&family=Lobster&display=swap">
 <style>
@@ -43,6 +43,10 @@ button:focus-visible,a:focus-visible{outline:3px dashed #f00}
 .info{display:flex;flex-wrap:wrap;justify-content:space-around;gap:4px 12px;margin-bottom:9px}.btns{display:flex;flex-wrap:wrap;gap:7px;justify-content:center;margin-bottom:9px}#spin{background:#fd0;font-size:18px;flex:1 1 240px}button:disabled{color:#777}
 #fx{width:20px;height:20px;vertical-align:middle}
 #pay{list-style:none;margin:0 0 10px;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:4px;text-align:center}#pay li{border:2px inset #999;background:#fff;padding:4px}
+#arms{display:grid;grid-template-columns:repeat(auto-fit,minmax(118px,1fr));gap:5px;margin-bottom:8px}#arms button{padding:5px;font-size:14px}#arms button[aria-pressed=true]{border-style:inset;background:#ff0}
+#yard{display:block;width:100%;height:420px;border:6px inset #ccc;cursor:crosshair;touch-action:manipulation;background:#070720}
+#boeller .info{background:#000;color:#0f0;padding:6px;margin-top:8px}#wut{display:flex;gap:8px;align-items:center;margin:8px 0;font-size:15px}#wut div{flex:1;height:20px;border:2px inset #999;background:#fff}#wut i{display:block;height:100%;width:0;background:linear-gradient(90deg,#0c0,#fd0,#f00) 0/var(--w,300px)}#bs{background:#000;color:#ff0;font:700 16px/1.35 "Courier New",monospace;padding:8px;min-height:60px}
+#fx2{width:20px;height:20px;vertical-align:middle}
 .beer{display:block;text-align:center;font-size:30px;line-height:1.2;overflow-wrap:anywhere}
 .bl{animation:bl 1.6s steps(1) infinite;color:#e00;font-weight:700}@keyframes bl{60%{opacity:.15}}
 .bau{background:repeating-linear-gradient(45deg,#000 0 18px,#fd0 18px 36px);padding:12px;text-align:center}.bau b{display:inline-block;background:#fff;padding:5px 12px}
@@ -64,7 +68,7 @@ button:focus-visible,a:focus-visible{outline:3px dashed #f00}
 <div id="cols">
 <aside>
 <div id="player"><output id="np"></output><div><button id="prev" data-a aria-label="Voriger Song">|◀</button><button id="mute" data-a aria-label="Musik an oder aus">❚❚</button><button id="nxt" data-a aria-label="Nächster Song">▶|</button></div></div>
-<div><h3>Menü</h3><a href="#start">» Startseite</a><a href="#spiel">» Bierautomat (NEU)</a><a href="#bier">» Bier &amp; Likör</a><a href="#fotos">» Fotos</a><a href="#fotos">» Fotos (Kopie)</a><s>» Gästebuch (voll)</s></div>
+<div><h3>Menü</h3><a href="#start">» Startseite</a><a href="#spiel">» Bierautomat</a><a href="#boeller">» Böllerbude (NEU)</a><a href="#bier">» Bier &amp; Likör</a><a href="#fotos">» Fotos</a><a href="#fotos">» Fotos (Kopie)</a><s>» Gästebuch (voll)</s></div>
 <div><h3>Umfrage</h3><p>Was trinkst du?</p><label><input type="radio" name="u" id="u1" checked> Bier</label><br><label><input type="radio" name="u" id="u2"> Likör</label><br><label><input type="radio" name="u" id="u3"> Bier mit Likör</label><br><label><input type="radio" name="u" id="u4"> Wasser</label><p><button id="vote">Abstimmen</button></p><p id="res" aria-live="polite"></p></div>
 <div style="text-align:center"><h3>Besucher</h3><span class="cnt">0000007</span><p>(5 davon war ich)</p></div>
 </aside>
@@ -98,7 +102,7 @@ button:focus-visible,a:focus-visible{outline:3px dashed #f00}
 <g id="fin" fill="none" stroke-linecap="round"></g>
 <g id="six" role="button" tabindex="0" aria-label="Verdächtiger Finger"><path d="M462 400Q430 372 418 340" stroke="#c9683f" stroke-width="25" stroke-linecap="round" fill="none"/><path d="M461 398Q430 371 418 341" stroke="#f9bd93" stroke-width="19" stroke-linecap="round" fill="none"/><ellipse cx="418" cy="336" rx="6" ry="8" fill="#ffdfe0"/><path d="M400 300h60v110h-60z" fill="#fff" opacity="0"/></g>
 </svg>Das bin ich (selbst gemalt in Paint)</figure>
-<p>Hallo und <b>HerzLich WiLLkommen</b>!! Hier findet ihr alles über unsere Silvesterfeier. <b>Ab 19:00 Uhr könnt ihr vorbeikommen!</b> Bitte im <u>Querformat</u> ausdrucken und mitbringen.</p><p class="bl">NEU!!! Jetzt mit 6 (SECHS) Liedern!!!</p></section>
+<p>Hallo und <b>HerzLich WiLLkommen</b>!! Hier findet ihr alles über unsere Silvesterfeier. <b>Ab 19:00 Uhr könnt ihr vorbeikommen!</b> Bitte im <u>Querformat</u> ausdrucken und mitbringen.</p><p class="bl">NEU!!! Jetzt mit 8 (ACHT) Liedern und FEUERWERK!!!</p></section>
 <section id="spiel"><h2>BIERAUTOMAT 3000</h2>
 <div id="slot"><div id="lamps" aria-hidden="true"></div><div id="reels" aria-hidden="true"><div><p></p></div><div><p></p></div><div><p></p></div></div>
 <p id="say" aria-live="polite">Hebel ziehen und reich werden!!! (an Kronkorken)</p>
@@ -106,6 +110,15 @@ button:focus-visible,a:focus-visible{outline:3px dashed #f00}
 <div class="btns"><button id="spin">HEBEL ZIEHEN (1 Kronkorken)</button><button id="water">Wasser trinken</button></div>
 <label><input type="checkbox" id="fx" checked> Automatengeräusche</label></div>
 <ul id="pay"></ul><p>Zwei Gleiche: Einsatz zurück. Bier und Likör machen den Automaten betrunken, Wasser hilft. Gewinne sind nichts wert.</p></section>
+<section id="boeller"><h2>BÖLLERBUDE</h2><p>Sorte aussuchen, dann ins Bild tippen: Raketen fliegen dahin, Böller landen da.</p>
+<div id="arms" role="group" aria-label="Feuerwerk aussuchen"></div>
+<canvas id="yard" aria-label="Nächtlicher Garten mit Schneemann, Ufo und Nachbar Herbert"></canvas>
+<div id="wut"><span>Wut von Nachbar Herbert</span><div><i></i></div></div>
+<p id="bs" aria-live="polite">Herbert schläft schon.</p>
+<div class="info"><span>Punkte: <b id="bp">0</b></span><span>Rekord: <b id="bh">0</b></span><span>Finger: <b id="bf">11</b></span></div>
+<div class="btns"><button id="fire">ZÜNDEN (irgendwo)</button><button id="all">ALLES AUF EINMAL</button></div>
+<label><input type="checkbox" id="fx2" checked> Spielgeräusche</label>
+<p>Triff den Schneemann und das Ufo. Blindgänger NICHT anfassen, sonst ist ein Finger weg! Gilt in echt genauso: nur geprüfte Böller, Abstand halten, Blindgänger liegen lassen, erst böllern, dann Likör.</p></section>
 <section id="bier"><h2>Bier &amp; Likör Ecke</h2><span class="beer" id="beers" aria-hidden="true">🍺🍺🍺🍺🍺🍺🍺🍺🍺🍺🥃🥃🥃🥃🥃🍾</span><p>Was gibt es? <b>Bier.</b> Was noch? <b>Likör.</b> Und zum Nachtisch? <b>Bierlikör.</b></p><p style="text-align:center"><button id="more">Mehr Bier bestellen</button></p><p id="bn" aria-live="polite">Bestand: 10 Bier, 5 Likör, 1 Wasser (Deko)</p><p>Bitte nach der Party nicht mehr selbst fahren. Sofa ist da (1 Stück, 9 Leute).</p></section>
 <section id="fotos"><h2>Fotos</h2><div class="pics"><figure><svg viewBox="0 0 400 400" role="img" aria-label="Schlecht gemaltes Bild eines Hundes mit sieben Beinen"><rect width="400" height="400" fill="#ff9a4a"/><rect y="290" width="400" height="110" fill="#7a2f9b"/><circle cx="320" cy="120" r="90" fill="url(#gl)"/>
 <g stroke="#a85f22" stroke-width="22" stroke-linecap="round" fill="none"><path d="M310 230q50-20 40-70M306 246q70 0 72-46"/><g id="legs"></g></g><ellipse cx="220" cy="246" rx="106" ry="58" fill="#d98a3d"/><ellipse cx="206" cy="226" rx="70" ry="24" fill="#f0ad62"/>
@@ -117,7 +130,7 @@ button:focus-visible,a:focus-visible{outline:3px dashed #f00}
 </main></div>
 </div>
 <div id="egg" role="dialog" aria-label="Neujahr"><canvas></canvas><div id="msg" aria-live="polite"></div></div>
-<audio id="a1" src="song.mp3" preload="auto"></audio><audio id="a2" src="song2.mp3" preload="metadata"></audio><audio id="a3" src="song3.mp3" preload="metadata"></audio><audio id="a4" src="song4.mp3" preload="metadata"></audio><audio id="a5" src="song5.mp3" preload="metadata"></audio><audio id="a6" src="song6.mp3" preload="metadata"></audio><audio id="auld" src="auld.mp3" loop preload="auto"></audio>
+<audio id="a1" src="song.mp3" preload="auto"></audio><audio id="a2" src="song2.mp3" preload="metadata"></audio><audio id="a3" src="song3.mp3" preload="metadata"></audio><audio id="a4" src="song4.mp3" preload="metadata"></audio><audio id="a5" src="song5.mp3" preload="metadata"></audio><audio id="a6" src="song6.mp3" preload="metadata"></audio><audio id="a7" src="song7.mp3" preload="metadata"></audio><audio id="a8" src="song8.mp3" preload="metadata"></audio><audio id="auld" src="auld.mp3" loop preload="auto"></audio>
 <script>{
 const $=i=>document.getElementById(i),R=Math.random,calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 /* Eine Hand mit zu vielen Fingern */
@@ -135,7 +148,7 @@ $('legs').innerHTML=[130,156,186,212,240,274,304].map((x,i)=>`<path d="M${x} 280
 $('hands').innerHTML=paw(150,168,.8)+paw(262,160,.9);
 
 /* Musik: standardmäßig an. Blockt der Browser Autoplay, startet sie beim ersten Klick, Tipp oder Tastendruck */
-const songs=[[$('a1'),'01 - silvester_mix_FINAL.mid'],[$('a2'),'02 - bier_polka.mid'],[$('a3'),'03 - herz_aus_likoer_SCHLAGER.mid'],[$('a4'),'04 - beethoven_im_keller.mid'],[$('a5'),'05 - jingle_bells_zu_spaet.mid'],[$('a6'),'06 - fahrstuhl_nach_oben.mid']],auld=$('auld');let cur=0,want=true,party=false;
+const songs=[[$('a1'),'01 - silvester_mix_FINAL.mid'],[$('a2'),'02 - bier_polka.mid'],[$('a3'),'03 - herz_aus_likoer_SCHLAGER.mid'],[$('a4'),'04 - beethoven_im_keller.mid'],[$('a5'),'05 - jingle_bells_zu_spaet.mid'],[$('a6'),'06 - fahrstuhl_nach_oben.mid'],[$('a7'),'07 - fuer_elise_am_autoscooter.mid'],[$('a8'),'08 - donauwalzer_nach_8_likoer.mid']],auld=$('auld');let cur=0,want=true,party=false;
 songs.forEach(([a])=>{a.volume=.6;a.onended=()=>step(1)});auld.volume=.8;
 const now=()=>party?auld:songs[cur][0];
 const label=()=>{const on=want&&!now().paused;$('np').textContent=(on?'♪ ':want?'(klick irgendwo) ':'(aus) ')+(party?'auld_lang_syne.mid':songs[cur][1]);$('mute').textContent=on?'❚❚':'▶';const b=$('snd');if(b)b.textContent=on?'Ton aus':'Ton an'};
@@ -180,6 +193,68 @@ $('spin').onclick=async()=>{if(spinning)return;
  hi=Math.max(hi,kk);spinning=false;$('spin').disabled=$('water').disabled=false;show()};
 $('water').onclick=()=>{S.gulp();const w=pr;pr=0;say(w?'Gluck gluck. Automat ist wieder nüchtern. Schade.':'Wasser?! Du bist doch noch nüchtern!');show()};
 show();
+/* Böllerbude */
+$('fx').onchange=$('fx2').onchange=e=>{$('fx').checked=$('fx2').checked=e.target.checked};
+{const cv=$('yard'),g=cv.getContext('2d'),T=6.283;let W=0,H=0,G=0,bg=null;
+/* key, Name, Lautstärke für Herbert, Punkte, am Boden? */
+const ARM=[['dum','Dum Bum',15,10,1],['erbse','Knallerbse',2,1,1],['kette','Knallkette',13,12,1],['vulkan','Vulkan',4,8,1],['rakete','Rakete',9,15,0],['heuler','Heuler',11,12,0],['batt','Batterie',20,30,1],['bombe','Omas Kugelbombe',34,50,0]],by=Object.fromEntries(ARM.map(a=>[a[0],a]));
+let sel='dum',items=[],sp=[],smoke=[],txt=[],glow=[],wut=0,pts=0,rec=0,fing=11,cops=0,shake=0,snow=0,ufo={x:-60,y:70,dead:0},vis=true,lt=0,mood='';try{rec=+localStorage.boeller|0}catch{}
+$('arms').innerHTML=ARM.map(a=>`<button data-k="${a[0]}" aria-pressed="${a[0]==sel}">${a[1]}</button>`).join('');
+$('arms').onclick=e=>{const k=e.target.dataset.k;if(!k)return;sel=k;for(const b of $('arms').children)b.setAttribute('aria-pressed',b.dataset.k==k)};
+const B={boom(v=1){noise(0,.9,2.6*v,110);noise(0,.16,1.2*v,1500);tone(120,0,.5,'sine',.5*v,28);noise(.4,.7,.5*v,160)},pop(){noise(0,.05,.9,2400)},crack(){noise(0,.06,1,1700);tone(300,0,.05,'square',.1,90)},whoosh(){noise(0,.7,.35,2600);tone(420,0,.75,'sine',.07,1900)},howl(){for(let i=0;i<5;i++)tone(900+i*130,i*.26,.27,'sawtooth',.07,2300+i*120)},burst(){noise(0,.6,1.5,190);for(let i=0;i<9;i++)noise(.25+R()*.7,.03,.4,4800)},fizz(){noise(0,.4,.25,5500)},pfft(){noise(0,.35,.5,700);tone(300,0,.4,'triangle',.12,70)},siren(){for(let i=0;i<4;i++){tone(440,i*.8,.4,'square',.07);tone(587,i*.8+.4,.4,'square',.07)}}};
+const tell=t=>$('bs').textContent=t,add=(n,x,y,t)=>{pts=Math.max(0,pts+n);txt.push({x,y,t:t||'+'+n,l:1})};
+const hud=()=>{if(pts>rec){rec=pts;try{localStorage.boeller=rec}catch{}}$('bp').textContent=pts;$('bh').textContent=rec;$('bf').textContent=fing;const b=$('wut').querySelector('i');b.style.width=wut+'%';b.style.setProperty('--w',b.parentNode.clientWidth+'px')};
+const spark=(x,y,vx,vy,c,l=1,gr=60)=>{if(sp.length<1100)sp.push({x,y,vx,vy,c,l,d:1/l,m:l,gr})};
+const puff=(x,y,n)=>{for(let i=0;i<n&&smoke.length<90;i++)smoke.push({x:x+(R()-.5)*20,y,r:6+R()*9,vx:(R()-.5)*26,l:1})};
+const star=(x,y,v,big)=>{const h=R()*360|0,m=(calm?35:big?170:75),hd=!big&&R()<.25,a=hd?hand():Array.from({length:m},()=>{const q=R()*T,k=Math.sqrt(R());return[Math.cos(q)*k,Math.sin(q)*k]});for(const[p,q]of a)spark(x,y,p*v,q*v,`hsl(${h+R()*50},100%,65%)`,1.1+R()*.6,45);glow.push({x,y,r:v*.9,h,l:1});
+ if(!ufo.dead&&Math.hypot(ufo.x-x,ufo.y-y)<(big?120:62)){ufo.dead=7;add(50,ufo.x,ufo.y,'UFO +50');tell('UFO getroffen! Die wollten nur Likör holen.');puff(ufo.x,ufo.y,12)}};
+const bang=(x,y,v)=>{for(let i=0;i<(calm?12:26*v);i++){const a=-R()*Math.PI,q=(60+R()*230)*v;spark(x,y,Math.cos(a)*q,Math.sin(a)*q,['#fff','#fe7','#f93','#d33'][i%4],.35+R()*.4,260)}puff(x,y-6,7*v);glow.push({x,y,r:90*v,h:40,l:1});if(!calm)shake=Math.min(9,shake+6*v);
+ for(const o of items)if(o.fuse>.2&&Math.abs(o.x-x)<70*v&&!o.air)o.fuse=.08+R()*.15,o.dud=0;
+ if(!snow&&Math.abs(W*.3-x)<48){snow=6;add(20,W*.3,G-90,'SCHNEEMANN +20');for(let i=0;i<40;i++)spark(W*.3,G-30,(R()-.5)*260,-R()*260,'#fff',1+R()*.6,300);tell('Der Schneemann ist weg. Er war eh betrunken.')}};
+const noisy=n=>{wut=Math.min(100,wut+n);if(wut>=100&&!cops){cops=5;wut=100;add(-50,W*.5,80,'BUSSGELD -50');B.siren();tell('Herbert hat die Polizei gerufen! Alle gucken unschuldig in die Luft.')}};
+const light=(k,x,y)=>{if(cops)return tell('Pssst! Die Polizei steht noch da.');if(items.length>45)return;const[,,,,gnd]=by[k],o={k,x:Math.max(12,Math.min(W-12,x)),y:G,t:0,n:0};
+ if(gnd){o.sx=W*.5;o.sy=H+8;o.fly=.45;o.fuse=k=='erbse'?.01:k=='dum'?1.1:.6;o.dud=(k=='dum'||k=='kette')&&R()<.12;if(k!='erbse')B.fizz()}
+ else{o.air=1;o.ty=Math.max(26,Math.min(G-90,y));o.tx=o.x;o.sx=W*.5;o.x=o.sx;o.y=G;o.fuse=k=='heuler'?1.4:k=='bombe'?1.1:.8;o.f0=o.fuse;k=='heuler'?B.howl():B.whoosh()}items.push(o)};
+const go=o=>{const a=by[o.k];if(o.k=='erbse'){B.pop();for(let i=0;i<8;i++)spark(o.x,o.y,(R()-.5)*120,-R()*110,'#fff',.3,200);add(1,o.x,G-16);noisy(2);return 1}
+ if(o.k=='dum'){B.boom();bang(o.x,G,1.25);add(10,o.x,G-46,['DUM BUM!','BUMMS!','RUMMS!','KAWUMM!'][R()*4|0]+' +10');noisy(15);return 1}
+ if(o.k=='kette'){B.crack();o.x+=(R()-.5)*26;bang(o.x,G,.3);noisy(1);o.fuse=.07+R()*.09;if(++o.n>13){add(12,o.x,G-30);return 1}return 0}
+ if(o.k=='vulkan'){if(o.n%5==0)B.fizz();for(let i=0;i<(calm?1:4);i++)spark(o.x,G-12,(R()-.5)*90,-170-R()*130,`hsl(${40+R()*30},100%,65%)`,1,230);if(!o.n)noisy(4);o.fuse=.05;if(++o.n>75){add(8,o.x,G-40);return 1}return 0}
+ if(o.k=='batt'){const i=o.n++;B.whoosh();items.push({k:'schuss',air:1,sx:o.x,x:o.x,y:G-14,tx:o.x+Math.sin(i*.9)*W*.22,ty:50+R()*(G-190),fuse:.65,f0:.65,t:0});o.fuse=.42;if(o.n>13){add(30,o.x,G-40);return 1}return 0}
+ star(o.x,o.y,o.k=='bombe'?210:o.k=='heuler'?60:115,o.k=='bombe');o.k=='bombe'?(B.boom(1.1),!calm&&(shake=8)):B.burst();if(o.k=='schuss')noisy(1.6);else{add(a[3],o.x,o.y);noisy(a[2])}return 1};
+cv.onpointerdown=e=>{const b=cv.getBoundingClientRect(),x=e.clientX-b.left-cv.clientLeft,y=e.clientY-b.top-cv.clientTop,i=items.findIndex(o=>o.dead&&Math.hypot(o.x-x,G-6-y)<26);
+ if(i>=0){const o=items.splice(i,1)[0];B.boom(.7);bang(o.x,G,.8);fing--;if(fing<1){fing=11;add(-pts,W/2,H/2,'KEINE FINGER MEHR');tell('Alle Finger weg. Der Tierarzt hat 11 neue angenäht, aber die Punkte sind futsch.')}else tell(`FINGER AB! Blindgänger fasst man nicht an. Noch ${fing} übrig.`);return hud()}light(sel,x,y);hud()};
+$('fire').onclick=()=>light(sel,W*(.12+R()*.76),40+R()*(G-170));
+$('all').onclick=()=>{if(cops)return light(sel,0,0);tell('ALLES! AUF! EINMAL! Herbert zieht schon die Hausschuhe an.');ARM.forEach((a,i)=>setTimeout(()=>{if(!cops)light(a[0],W*(.1+i*.11),50+R()*(G-180))},i*170))};
+const box=(c,x,y,w,h)=>{g.fillStyle=c;g.fillRect(x,y,w,h)},dot=(c,x,y,r)=>{g.fillStyle=c;g.beginPath();g.arc(x,y,r,0,T);g.fill()};
+const fit=()=>{const r=Math.min(devicePixelRatio||1,2);W=cv.clientWidth;H=cv.clientHeight;G=H-52;cv.width=W*r;cv.height=H*r;g.setTransform(r,0,0,r,0,0);bg=g.createLinearGradient(0,0,0,H);bg.addColorStop(0,'#04041c');bg.addColorStop(.8,'#33205e');bg.addColorStop(1,'#5a2c60')};
+const scene=t=>{g.fillStyle=bg;g.fillRect(0,0,W,H);for(let i=0;i<46;i++)box('#ffffffaa',i*97.3%W,i*53.7%(G-120),1.6,1.6);dot('#fff6c0',W*.12,52,24);dot('#0a0826',W*.12+11,46,21);
+ for(const q of glow){const l=g.createRadialGradient(q.x,q.y,0,q.x,q.y,q.r);l.addColorStop(0,`hsla(${q.h},100%,70%,${q.l*.4})`);l.addColorStop(1,`hsla(${q.h},100%,60%,0)`);g.fillStyle=l;g.fillRect(q.x-q.r,q.y-q.r,q.r*2,q.r*2)}
+ /* Herberts Haus */const hx=W-124;box('#6b4a3a',hx,G-120,108,120);g.fillStyle='#8f2222';g.beginPath();g.moveTo(hx-12,G-120);g.lineTo(hx+54,G-172);g.lineTo(hx+120,G-120);g.fill();box('#e8eefc',hx-12,G-124,132,5);box('#3a2418',hx+70,G-52,26,52);const on=wut>30;box('#fff',hx+13,G-103,48,44);box(on?'#ffe680':'#1b1d33',hx+16,G-100,42,38);
+ if(on){const s=wut>65&&!calm?Math.sin(t*22)*2:0,x=hx+37+s,y=G-80;dot(wut>65?'#f0593e':'#f1b48c',x,y,13);box('#ddd',x-13,y-13,26,5);dot('#fff',x-5,y-2,3.6);dot('#fff',x+5,y-2,3.6);dot('#000',x-5,y-2,1.6);dot('#000',x+5,y-2,1.6);box('#555',x-8,y+4,16,3);if(wut>65)dot('#300',x,y+9,3.5)}
+ if(on){const m=wut>65?'RUHE DA DRAUSSEN!!':'Geht das auch leiser?';g.font='700 14px "Comic Neue",cursive';const w=g.measureText(m).width+14;box('#fff',W-w-8,G-206,w,24);g.fillStyle='#000';g.textAlign='left';g.fillText(m,W-w-1,G-189)}
+ box('#e9f0ff',0,G,W,H-G);box('#c3d0ee',0,G,W,4);
+ /* Schneemann */const sx=W*.3;if(!snow){dot('#fff',sx,G-16,21);dot('#fff',sx,G-46,15);dot('#fff',sx,G-69,11);box('#111',sx-12,G-81,24,4);box('#111',sx-8,G-96,16,16);dot('#000',sx-4,G-71,1.8);dot('#000',sx+4,G-71,1.8);g.fillStyle='#f80';g.fillRect(sx,G-68,14,3);g.fillStyle='#c80';g.fillRect(sx+17,G-52,9,15);box('#fff',sx+17,G-55,9,4)}else box('#fff',sx-16,G-6,32,7);
+ /* Flasche für Raketen */box('#2c7a34',W*.5-5,G-20,10,20);box('#2c7a34',W*.5-2,G-30,4,11);
+ if(!ufo.dead){const{x,y}=ufo;g.fillStyle='#8ff';g.beginPath();g.arc(x,y,12,Math.PI,T);g.fill();g.fillStyle='#aab';g.beginPath();g.ellipse(x,y+2,27,8,0,0,T);g.fill();for(const d of[-15,0,15])dot('#f0f',x+d,y+3,2.5)}
+ if(cops){const x=W*.5;box('#1c4fae',x-46,G-24,92,20);box('#fff',x-46,G-16,92,5);box('#bfe3ff',x-24,G-40,48,17);dot('#111',x-26,G-3,8);dot('#111',x+26,G-3,8);box('#38f',x-7,G-47,14,7)}};
+const draw=o=>{if(o.air){dot('#ffd84a',o.x,o.y,3);box('#e33',o.x-2,o.y-12,4,11);return}let y=G,x=o.x;if(o.fly>0){const p=1-o.fly/.45;x=o.sx+(o.x-o.sx)*p;y=o.sy+(G-o.sy)*p-Math.sin(p*3.14)*110}
+ if(o.k=='dum'){box(o.dead?'#777':'#d81e1e',x-6,y-20,12,20);box('#ffe600',x-6,y-14,12,7)}else if(o.k=='kette')for(let i=0;i<6;i++)box('#d22',x-15+i*5,y-8-i%2*2,3,8);else if(o.k=='vulkan'){g.fillStyle='#2ad';g.beginPath();g.moveTo(x,y-18);g.lineTo(x+10,y);g.lineTo(x-10,y);g.fill()}else if(o.k=='batt'){box('#80f',x-17,y-20,34,20);box('#ff0',x-17,y-13,34,5)}else dot('#fff',x,y-3,3);
+ if(o.dead){g.fillStyle='#c00';g.font='700 14px Arial';g.textAlign='center';g.fillText('Blindgänger!',x,y-26)}else if(!(o.fly>0)&&R()<.7)spark(x+2,y-22,(R()-.5)*70,-R()*70,'#fe9',.2,60)};
+const loop=t=>{requestAnimationFrame(loop);t/=1000;const d=Math.min(t-lt,.05);lt=t;if(!vis||party||d<=0)return;
+ wut=Math.max(0,wut-d*(cops?0:3.2));if(cops&&(cops-=d)<=0){cops=0;wut=20;tell('Polizei ist weg (hat ein Bier mitgenommen). Weiter gehts!')}snow=Math.max(0,snow-d);shake=Math.max(0,shake-d*22);
+ if(ufo.dead){ufo.dead-=d;if(ufo.dead<=0)ufo={x:-60,y:45+R()*(G-250),dead:0}}else{ufo.x+=d*(calm?20:42);ufo.y+=Math.sin(t*2)*.3;if(ufo.x>W+50)ufo.x=-60}
+ const nm=wut>65?'c':wut>30?'b':'a';if(nm!=mood&&!cops){if(nm=='b'&&mood=='a')tell('Bei Herbert geht das Licht an.');if(nm=='c')tell('Herbert hat das Telefon in der Hand!');mood=nm}
+ for(const o of[...items]){if(o.fly>0){o.fly-=d;continue}if(o.dead){if((o.dead-=d)<=0){o.gone=1;add(5,o.x,G-20,'VERNÜNFTIG +5')}continue}o.t+=d;o.fuse-=d;
+  if(o.air){const p=Math.min(1,1-o.fuse/o.f0),e=1-(1-p)**2,y0=o.k=='schuss'?G-14:G-30;o.x=o.sx+(o.tx-o.sx)*e+(o.k=='heuler'?Math.sin(o.t*17)*34*(1-p):0);o.y=y0+(o.ty-y0)*e;if(R()<.8)spark(o.x,o.y+4,(R()-.5)*24,50,'#fc6',.35,60)}
+  if(o.fuse<=0){if(o.dud){o.dud=0;o.dead=12;B.pfft();tell('Pffft. Blindgänger. NICHT ANFASSEN!');continue}if(go(o))o.gone=1}}
+ items=items.filter(o=>!o.gone);
+ g.save();if(shake)g.translate((R()-.5)*shake,(R()-.5)*shake);scene(t);
+ for(const q of smoke){q.l-=d*.55;q.y-=d*22;q.x+=q.vx*d;q.r+=d*16;if(q.l>0)dot(`rgba(200,200,215,${q.l*.28})`,q.x,q.y,q.r)}
+ items.forEach(draw);
+ for(const q of sp){q.l-=d;q.vy+=q.gr*d;q.vx*=1-d*.9;q.vy*=1-d*.9;q.x+=q.vx*d;q.y+=q.vy*d;if(q.y>G+6){q.y=G+6;q.vy*=-.3}if(q.l>0){g.globalAlpha=Math.min(1,q.l*q.d*1.4);g.fillStyle=q.c;g.fillRect(q.x-1.5,q.y-1.5,3,3)}}g.globalAlpha=1;
+ g.textAlign='center';g.font='900 19px Impact,"Arial Black",sans-serif';for(const q of txt){q.l-=d*.7;q.y-=d*26;if(q.l>0){const w=g.measureText(q.t).width/2+4,x=Math.max(w,Math.min(W-w,q.x));g.lineWidth=4;g.strokeStyle='#000';g.strokeText(q.t,x,q.y);g.fillStyle='#ff0';g.fillText(q.t,x,q.y)}}g.restore();
+ sp=sp.filter(q=>q.l>0);smoke=smoke.filter(q=>q.l>0);txt=txt.filter(q=>q.l>0);for(const q of glow)q.l-=d*2;glow=glow.filter(q=>q.l>0);hud()};
+const seen=new IntersectionObserver(e=>vis=e[e.length-1].isIntersecting);seen.observe(cv);const sized=new ResizeObserver(fit);sized.observe(cv);fit();hud();requestAnimationFrame(loop)}
 /* Countdown auf Mitternacht in der Zeitzone des Geräts */
 const n0=new Date();let Y=n0.getFullYear()+1,target=+new Date(Y,0,1);
 const tick=()=>{let t=target-Date.now();if(t<=0){const y=Y;Y=new Date().getFullYear()+1;target=+new Date(Y,0,1);t=target-Date.now();egg(y)}
