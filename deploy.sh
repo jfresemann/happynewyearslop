@@ -56,7 +56,7 @@ fi
 echo "==> Packe Dateien"
 P="$TMP/paket"; mkdir -p "$P/www" "$P/conf"
 SEITE=(index.html)
-while IFS= read -r f; do SEITE+=("$f"); done < <(grep -oE 'src="[^"]+\.mp3"' index.html | cut -d'"' -f2 | sort -u)
+while IFS= read -r f; do SEITE+=("$f"); done < <(grep -oE 'src="[^"]+\.(mp3|webp)"' index.html | cut -d'"' -f2 | sort -u)
 for f in "${SEITE[@]}"; do [[ -f "$f" ]] || fehler "Datei fehlt: $f"; done
 cp "${SEITE[@]}" "$P/www/"
 [[ -d fonts ]] || fehler "Ordner fehlt: fonts"

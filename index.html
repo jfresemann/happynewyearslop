@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="de"><head><meta charset="utf-8">
 <title>Silvester Einladung</title>
-<meta name="claude:search" content="A deliberately terrible early-2000s style German homepage that invites friends to a New Year's Eve party. An invitation window pops up with the start time, 19:00 on 31 December. The page counts down to midnight, plays cheesy MIDI-like songs, says guests can come from 19:00, has a silly beer slot machine and a firework game with rockets, firecrackers and an angry neighbour, both with sound effects, and shows badly drawn pictures. At midnight a hidden easter egg starts with a crash screen and fireworks. Also: GeoCities style Silvester countdown.">
+<meta name="claude:search" content="A deliberately terrible early-2000s style German homepage that invites friends to a New Year's Eve party. An invitation window pops up with the start time, 19:00 on 31 December. The page counts down to midnight, plays cheesy MIDI-like songs, says guests can come from 19:00, has a silly beer slot machine and a firework game with rockets, firecrackers and an angry neighbour, both with sound effects, and shows badly drawn pictures and two dancing rats. At midnight a hidden easter egg starts with a crash screen and fireworks. Also: GeoCities style Silvester countdown.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <style>
 @font-face{font-family:"Comic Neue";font-weight:400;font-display:swap;src:url(fonts/comic-neue-latin-400-normal.woff2) format("woff2")}
@@ -50,6 +50,16 @@ button:focus-visible,a:focus-visible{outline:3px dashed #f00}
 #boeller .info{background:#000;color:#0f0;padding:6px;margin-top:8px}#wut{display:flex;gap:8px;align-items:center;margin:8px 0;font-size:15px}#wut div{flex:1;height:20px;border:2px inset #999;background:#fff}#wut i{display:block;height:100%;width:0;background:linear-gradient(90deg,#0c0,#fd0,#f00) 0/var(--w,300px)}#bs{background:#000;color:#ff0;font:700 16px/1.35 "Courier New",monospace;padding:8px;min-height:60px}
 #round{background:#0d0;flex:1 1 260px}#boeller .btns{margin-top:8px}.ziel{margin:6px 0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:4px}.ziel li{border:2px inset #999;background:#fff;padding:2px 8px;font-size:15px}
 #fx2{width:20px;height:20px;vertical-align:middle}
+#disco{background:#f9f}#floor{--b:.476s;position:relative;height:340px;overflow:hidden;border:6px inset #ccc;display:flex;justify-content:center;align-items:flex-end;gap:2%;padding-bottom:26px;background:linear-gradient(#1a0038 0 66%,transparent 66%),repeating-conic-gradient(#f0f 0 25%,#0ff 0 50%) 0 100%/72px 46px}
+#floor::before,#floor::after{content:"";position:absolute;top:30px;left:50%;width:150px;height:340px;margin-left:-75px;clip-path:polygon(47% 0,53% 0,100% 100%,0 100%);transform-origin:50% 0;background:#ff08;animation:licht calc(var(--b)*8) ease-in-out infinite alternate}#floor::after{background:#0ff7;animation-direction:alternate-reverse}
+@keyframes licht{from{transform:rotate(-52deg)}to{transform:rotate(52deg)}}
+#kugel{position:absolute;top:0;left:50%;margin-left:-28px;width:56px;height:56px;border-radius:50%;z-index:2;background:radial-gradient(circle at 32% 28%,#fff,#9ab 45%,#345);box-shadow:0 0 22px #fff}#kugel::after{content:"";position:absolute;inset:0;border-radius:50%;background:repeating-linear-gradient(0deg,#0005 0 1px,transparent 1px 9px),repeating-linear-gradient(90deg,#0005 0 1px,transparent 1px 9px)}
+.rat{position:relative;z-index:1;background:none!important;border:0;padding:0;width:min(219px,46%);animation:seite calc(var(--b)*8) steps(1) infinite}.rat span{display:block;transform-origin:50% 100%;animation:tanz calc(var(--b)*2) ease-in-out infinite}.rat img{display:block;width:100%;height:auto;filter:drop-shadow(0 5px 3px #0008)}.rat+.rat{animation-delay:calc(var(--b)*-4)}.rat+.rat span{animation-delay:calc(var(--b)*-1)}
+.rat.dreh img{animation:dreh .8s ease-in-out}
+@keyframes seite{0%{transform:none}50%{transform:scaleX(-1)}}
+@keyframes tanz{0%,50%,100%{transform:scale(1.07,.9) rotate(0)}25%{transform:translateY(-22px) scale(.95,1.07) rotate(-9deg)}75%{transform:translateY(-22px) scale(.95,1.07) rotate(9deg)}}
+@keyframes dreh{50%{transform:translateY(-50px) rotateY(540deg) scale(1.1)}to{transform:rotateY(1080deg)}}
+#msg .paar{display:flex;justify-content:center;gap:20px;height:150px}#msg .paar img{height:140px;width:auto;transform-origin:50% 100%;animation:tanz 1.15s ease-in-out infinite}#msg .paar img+img{animation-delay:-.57s}
 .beer{display:block;text-align:center;font-size:30px;line-height:1.2;overflow-wrap:anywhere}
 .bl{animation:bl 1.6s steps(1) infinite;color:#e00;font-weight:700}@keyframes bl{60%{opacity:.15}}
 .bau{background:repeating-linear-gradient(45deg,#000 0 18px,#fd0 18px 36px);padding:12px;text-align:center}.bau b{display:inline-block;background:#fff;padding:5px 12px}
@@ -68,7 +78,7 @@ button:focus-visible,a:focus-visible{outline:3px dashed #f00}
 #msg h2{font:400 clamp(46px,11vw,104px)/1.05 Lobster,Georgia,serif;margin:0 0 14px;color:#fff;text-decoration:none;text-shadow:0 2px 14px #000}
 #msg p{font-size:19px;margin:0 0 20px;text-shadow:0 2px 8px #000}
 @media(max-width:700px){#cols{grid-template-columns:minmax(0,1fr)}#page{margin:0;border-width:4px}aside{display:contents}aside>div{order:2;margin:0}#player{order:0}main{order:1}.cd span{font-size:13px}}
-@media(prefers-reduced-motion:reduce){.mq span,.bl,#inv[open]{animation:none}}
+@media(prefers-reduced-motion:reduce){.mq span,.bl,#inv[open],.rat,.rat span,.rat.dreh img,#floor::before,#floor::after,#msg .paar img{animation:none}}
 </style></head><body>
 <div id="page">
 <header><h1>SILVESTER HOMEPAGE!!!</h1><p>~*~ HerzLich WiLLkommen auf unserer Hompage ~*~</p></header>
@@ -76,7 +86,7 @@ button:focus-visible,a:focus-visible{outline:3px dashed #f00}
 <div id="cols">
 <aside>
 <div id="player"><output id="np"></output><div><button id="prev" data-a aria-label="Voriger Song">|◀</button><button id="mute" data-a aria-label="Musik an oder aus">❚❚</button><button id="nxt" data-a aria-label="Nächster Song">▶|</button></div></div>
-<div><h3>Menü</h3><a href="#start">» Startseite</a><a href="#start" id="again">» Einladung nochmal zeigen</a><a href="#spiel">» Bierautomat</a><a href="#boeller">» Böllerbude (NEU)</a><a href="#bier">» Bier &amp; Likör</a><a href="#fotos">» Fotos</a><a href="#fotos">» Fotos (Kopie)</a><s>» Gästebuch (voll)</s></div>
+<div><h3>Menü</h3><a href="#start">» Startseite</a><a href="#start" id="again">» Einladung nochmal zeigen</a><a href="#disco">» Ratten Disco (NEU)</a><a href="#spiel">» Bierautomat</a><a href="#boeller">» Böllerbude (NEU)</a><a href="#bier">» Bier &amp; Likör</a><a href="#fotos">» Fotos</a><a href="#fotos">» Fotos (Kopie)</a><s>» Gästebuch (voll)</s></div>
 <div><h3>Umfrage</h3><p>Was trinkst du?</p><label><input type="radio" name="u" id="u1" checked> Bier</label><br><label><input type="radio" name="u" id="u2"> Likör</label><br><label><input type="radio" name="u" id="u3"> Bier mit Likör</label><br><label><input type="radio" name="u" id="u4"> Wasser</label><p><button id="vote">Abstimmen</button></p><p id="res" aria-live="polite"></p></div>
 <div style="text-align:center"><h3>Besucher</h3><span class="cnt">0000007</span><p>(5 davon war ich)</p></div>
 </aside>
@@ -111,6 +121,7 @@ button:focus-visible,a:focus-visible{outline:3px dashed #f00}
 <g id="six" role="button" tabindex="0" aria-label="Verdächtiger Finger"><path d="M462 400Q430 372 418 340" stroke="#c9683f" stroke-width="25" stroke-linecap="round" fill="none"/><path d="M461 398Q430 371 418 341" stroke="#f9bd93" stroke-width="19" stroke-linecap="round" fill="none"/><ellipse cx="418" cy="336" rx="6" ry="8" fill="#ffdfe0"/><path d="M400 300h60v110h-60z" fill="#fff" opacity="0"/></g>
 </svg>Das bin ich (selbst gemalt in Paint)</figure>
 <p>Hallo und <b>HerzLich WiLLkommen</b>!! Hier findet ihr alles über unsere Silvesterfeier. <b>Ab 19:00 Uhr könnt ihr vorbeikommen!</b> Bitte im <u>Querformat</u> ausdrucken und mitbringen.</p><p class="bl">NEU!!! Jetzt mit 8 (ACHT) Liedern und FEUERWERK!!!</p></section>
+<section id="disco"><h2>RATTEN DISCO</h2><div id="floor"><i id="kugel" aria-hidden="true"></i><button class="rat" aria-label="Tanzende Ratte mit Weihnachtsmütze"><span><img src="ratte1.webp" alt="" width="219" height="275"></span></button><button class="rat" aria-label="Tanzende Ratte mit Geweih"><span><img src="ratte2.webp" alt="" width="225" height="273"></span></button></div><p id="rs" aria-live="polite">Sie tanzen seit 2003. Niemand hat sie eingeladen. (Ratte antippen!)</p></section>
 <section id="spiel"><h2>BIERAUTOMAT 3000</h2>
 <div id="slot"><div id="lamps" aria-hidden="true"></div><div id="reels" aria-hidden="true"><div><p></p></div><div><p></p></div><div><p></p></div></div>
 <p id="say" aria-live="polite">Hebel ziehen und reich werden!!! (an Kronkorken)</p>
@@ -161,8 +172,10 @@ $('hands').innerHTML=paw(150,168,.8)+paw(262,160,.9);
 /* Musik: standardmäßig an. Blockt der Browser Autoplay, startet sie beim ersten Klick, Tipp oder Tastendruck */
 const songs=[[$('a1'),'01 - silvester_mix_FINAL.mid'],[$('a2'),'02 - bier_polka.mid'],[$('a3'),'03 - herz_aus_likoer_SCHLAGER.mid'],[$('a4'),'04 - beethoven_im_keller.mid'],[$('a5'),'05 - jingle_bells_zu_spaet.mid'],[$('a6'),'06 - fahrstuhl_nach_oben.mid'],[$('a7'),'07 - fuer_elise_am_autoscooter.mid'],[$('a8'),'08 - donauwalzer_nach_8_likoer.mid']],auld=$('auld');let cur=0,want=true,party=false;
 songs.forEach(([a])=>{a.volume=.6;a.onended=()=>step(1)});auld.volume=.8;
+/* Die Ratten tanzen im Tempo des laufenden Songs */
+const BPM=[126,152,130,150,118,112,142,172];
 const now=()=>party?auld:songs[cur][0];
-const label=()=>{const on=want&&!now().paused;$('np').textContent=(on?'♪ ':want?'(klick irgendwo) ':'(aus) ')+(party?'auld_lang_syne.mid':songs[cur][1]);$('mute').textContent=on?'❚❚':'▶';const b=$('snd');if(b)b.textContent=on?'Ton aus':'Ton an'};
+const label=()=>{$('floor').style.setProperty('--b',60/BPM[cur]+'s');const on=want&&!now().paused;$('np').textContent=(on?'♪ ':want?'(klick irgendwo) ':'(aus) ')+(party?'auld_lang_syne.mid':songs[cur][1]);$('mute').textContent=on?'❚❚':'▶';const b=$('snd');if(b)b.textContent=on?'Ton aus':'Ton an'};
 const sync=()=>{for(const a of[...songs.map(x=>x[0]),auld])if(a!==now()||!want)a.pause();if(want)now().play().then(label,label);label()};
 const step=n=>{cur=(cur+n+songs.length)%songs.length;songs[cur][0].currentTime=0;sync()};
 const toggle=()=>{want=now().paused;sync()};
@@ -294,6 +307,7 @@ if(combo&&(comboT-=d)<=0)combo=0;if(end&&(end.l-=d)<=0)end=null;
  if(end){box('#000c',0,0,W,H);const z=Math.min(1,W/520);big('ZEIT UM!!!',W/2,H*.24,Math.round(46*z+6),'#f33');big(end.p+' Punkte',W/2,H*.42,Math.round(40*z+4),'#fff');big(end.rk,W/2,H*.57,Math.round(32*z),'#ff0');if(end.neu)big('NEUER REKORD!!!',W/2,H*.7,Math.round(26*z),'#0f0')}g.restore();
  sp=sp.filter(q=>q.l>0);smoke=smoke.filter(q=>q.l>0);txt=txt.filter(q=>q.l>0);for(const q of glow)q.l-=d*2;glow=glow.filter(q=>q.l>0);hud()};
 const seen=new IntersectionObserver(e=>vis=e[e.length-1].isIntersecting);seen.observe(cv);const sized=new ResizeObserver(fit);sized.observe(cv);fit();for(let i=0;i<2;i++){const f={o:i*3};spawn(f);f.x=W*(.25+i*.4);fl.push(f)}hud();requestAnimationFrame(loop)}
+{let n=0;const T=['Quiek!','QUIEK QUIEK!','Die Ratte will auch ein Bier.','Pirouette! 10 von 10 Punkten.','Bitte nicht füttern. Likör ist ok.'];for(const q of document.querySelectorAll('.rat'))q.onclick=()=>{q.classList.remove('dreh');q.offsetWidth;q.classList.add('dreh');tone(1500,0,.12,'sine',.25,2700);tone(1800,.16,.16,'sine',.25,3100);$('rs').textContent=T[n++%T.length]}}
 /* Countdown auf Mitternacht in der Zeitzone des Geräts */
 const n0=new Date();let Y=n0.getFullYear()+1,target=+new Date(Y,0,1);
 const tick=()=>{let t=target-Date.now();if(t<=0){const y=Y;Y=new Date().getFullYear()+1;target=+new Date(Y,0,1);t=target-Date.now();egg(y)}
@@ -319,7 +333,7 @@ const close=()=>{timers.forEach(clearTimeout);cancelAnimationFrame(raf);P=[];box
 const egg=y=>{if(party)return;party=true;inv.close();songs.forEach(x=>x[0].pause());size();box.classList.remove('fw');box.classList.add('on');document.body.style.overflow='hidden';const m=$('msg');m.innerHTML='<pre></pre>';const pre=m.firstChild;
  const L=['SCHWERER AUSNAHMEFEHLER',`Das Jahr ${y} passt nicht in SILVESTER.EXE`,'','Datei PROMILLE.DLL hat zu viel Bier geladen.','Likör konnte nicht entfernt werden: wird gerade getrunken.','','Beliebige Taste drücken, um anzustoßen ...'];
  timers=L.map((l,i)=>setTimeout(()=>pre.textContent+=l+'\n',i*600));
- timers.push(setTimeout(()=>{box.classList.add('fw');m.innerHTML=`<h2>Frohes neues ${y}!</h2><p>Prost! Schön, dass ihr da seid. Jetzt Handy weg und anstoßen.</p><p style="font-size:44px">🍺🥃🍺🥃🍺</p><p><button id="snd" data-a></button> <button id="back" data-a>Zurück zur Hompage</button></p>`;$('snd').onclick=toggle;$('back').onclick=close;auld.currentTime=0;sync();if(calm){for(let i=0;i<4;i++)burst();for(const q of P){cx.fillStyle=`hsl(${q.h},95%,68%)`;cx.beginPath();cx.arc(q.x+q.a*32,q.y+q.b*32,2.5,0,7);cx.fill()}}else{last=performance.now();next=0;raf=requestAnimationFrame(frame)}},L.length*600+700))};
+ timers.push(setTimeout(()=>{box.classList.add('fw');m.innerHTML=`<h2>Frohes neues ${y}!</h2><p>Prost! Schön, dass ihr da seid. Jetzt Handy weg und anstoßen.</p><div class="paar"><img src="ratte1.webp" alt="Tanzende Ratte"><img src="ratte2.webp" alt="Noch eine tanzende Ratte"></div><p style="font-size:44px">🍺🥃🍺🥃🍺</p><p><button id="snd" data-a></button> <button id="back" data-a>Zurück zur Hompage</button></p>`;$('snd').onclick=toggle;$('back').onclick=close;auld.currentTime=0;sync();if(calm){for(let i=0;i<4;i++)burst();for(const q of P){cx.fillStyle=`hsl(${q.h},95%,68%)`;cx.beginPath();cx.arc(q.x+q.a*32,q.y+q.b*32,2.5,0,7);cx.fill()}}else{last=performance.now();next=0;raf=requestAnimationFrame(frame)}},L.length*600+700))};
 $('six').onclick=()=>egg(Y);$('six').onkeydown=e=>{if(e.key=='Enter'||e.key==' '){e.preventDefault();egg(Y)}};
 addEventListener('keydown',e=>{if(e.key=='Escape'&&party)close()});addEventListener('resize',()=>party&&size());
 tick();setInterval(tick,250);sync();if(n0.getMonth()==0&&n0.getDate()==1)egg(n0.getFullYear());else invite();
